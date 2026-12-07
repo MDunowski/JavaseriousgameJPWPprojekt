@@ -25,6 +25,10 @@ public class EkranMenu extends JPanel {
     private final PrzyciskPokerowy przyciskPoziomu;
     private final PrzyciskPokerowy przyciskDzwieku;
 
+    /**
+     * Tworzy menu główne z przyciskami: start, poziom, postępy, instrukcja, wyjście i dźwięk.
+     * @param oknoGlowneGry główne okno aplikacji
+     */
     public EkranMenu(OknoGlowne oknoGlowneGry) {
         this.oknoGlowne = oknoGlowneGry;
         setLayout(null);
@@ -99,6 +103,7 @@ public class EkranMenu extends JPanel {
         przyciskDzwieku.setSelected(on);
     }
 
+    /** Odświeża napisy przycisków poziomu trudności i dźwięku. */
     public void odswiezPoziom() {
         PoziomTrudnosci d = oknoGlowne.getPoziomTrudnosci();
         przyciskPoziomu.setText("POZIOM: " + d.getEtykieta().toUpperCase() + "  \u25B8");
@@ -106,6 +111,7 @@ public class EkranMenu extends JPanel {
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

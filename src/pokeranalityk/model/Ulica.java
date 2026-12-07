@@ -15,10 +15,12 @@ public enum Ulica {
         this.kartyNaStole = kartyNaStole;
     }
 
+    /** Zwraca etykietę do wyświetlenia. */
     public String getEtykieta() {
         return etykieta;
     }
 
+    /** Zwraca liczbę kart wspólnych na tej ulicy. */
     public int getKartyNaStole() {
         return kartyNaStole;
     }

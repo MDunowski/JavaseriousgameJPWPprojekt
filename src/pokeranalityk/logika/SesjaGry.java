@@ -25,33 +25,54 @@ public class SesjaGry {
     private final StatystykiSesji statystyki = new StatystykiSesji();
     private Scenariusz biezacy;
 
+    /**
+     * Tworzy sesję z losowym ziarnem.
+     * @param poziomTrudnosci poziom trudności
+     */
     public SesjaGry(PoziomTrudnosci poziomTrudnosci) {
         this(poziomTrudnosci, new Random());
     }
 
+    /**
+     * Tworzy sesję z podanym generatorem liczb losowych (np. do testów).
+     * @param poziomTrudnosci poziom trudności
+     * @param los generator liczb losowych
+     */
     public SesjaGry(PoziomTrudnosci poziomTrudnosci, Random los) {
         this.poziomTrudnosci = poziomTrudnosci;
         this.los = los;
         this.generator = new GeneratorScenariuszy(los);
     }
 
+    /** Zwraca poziom trudności. */
     public PoziomTrudnosci getPoziomTrudnosci() {
         return poziomTrudnosci;
     }
 
+    /** Zwraca statystyki bieżącej sesji. */
     public StatystykiSesji getStatystyki() {
         return statystyki;
     }
 
+    /** Zwraca bieżący scenariusz. */
     public Scenariusz getBiezacy() {
         return biezacy;
     }
 
+    /**
+     * Losuje kolejne rozdanie i zapamiętuje je jako bieżące.
+     * @return nowy scenariusz
+     */
     public Scenariusz nastepnyScenariusz() {
         biezacy = generator.generuj(statystyki.getRozdania() + 1);
         return biezacy;
     }
 
+    /**
+     * Ocenia decyzję gracza względem EV, przyznaje punkty i dopisuje wynik do statystyk sesji.
+     * @param d decyzja gracza
+     * @return wynik oceny z wyjaśnieniem
+     */
     public WynikDecyzji ocen(Decyzja d) {
         Scenariusz sc = biezacy;
         Analiza a = sc.getAnaliza();

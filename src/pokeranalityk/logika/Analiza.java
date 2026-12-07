@@ -13,6 +13,7 @@ public class Analiza {
     private final String nazwaRekiGracza;
     private final int outyGracza;
 
+    /** Tworzy wynik analizy rozdania. */
     public Analiza(double equityVsZakres, double equityVsLosowa, double potrzebneEquity,
                     double evCall, List<WariantPrzebicia> opcjePrzebicia, String nazwaRekiGracza,
                     int outyGracza) {
@@ -25,30 +26,37 @@ public class Analiza {
         this.outyGracza = outyGracza;
     }
 
+    /** Zwraca equity gracza wobec zakresu przeciwnika. */
     public double getEquityVsZakres() {
         return equityVsZakres;
     }
 
+    /** Zwraca equity gracza wobec losowej ręki. */
     public double getEquityVsLosowa() {
         return equityVsLosowa;
     }
 
+    /** Zwraca equity wymagane do opłacalnego sprawdzenia: zakład / (pula + 2 × zakład). */
     public double getPotrzebneEquity() {
         return potrzebneEquity;
     }
 
+    /** Zwraca EV pasu (zawsze 0). */
     public double getEvPas() {
         return 0;
     }
 
+    /** Zwraca EV sprawdzenia (CALL). */
     public double getEvCall() {
         return evCall;
     }
 
+    /** Zwraca analizę standardowych wariantów przebicia. */
     public List<WariantPrzebicia> getOpcjePrzebicia() {
         return opcjePrzebicia;
     }
 
+    /** Zwraca nazwę układu gracza, np. „Top para”. */
     public String getNazwaRekiGracza() {
         return nazwaRekiGracza;
     }
@@ -58,6 +66,7 @@ public class Analiza {
         return outyGracza;
     }
 
+    /** Zwraca wariant przebicia o najwyższym EV lub null. */
     public WariantPrzebicia getNajlepszePrzebicie() {
         WariantPrzebicia najlepsze = null;
         for (int i = 0; i < opcjePrzebicia.size(); i++) {
@@ -79,6 +88,7 @@ public class Analiza {
         return najlepsze;
     }
 
+    /** Zwraca opis najlepszej decyzji, np. „RAISE 2x (do 120)”. */
     public String getNajlepszaAkcja() {
         WariantPrzebicia r = getNajlepszePrzebicie();
         double najlepsze = getNajlepszeEv();

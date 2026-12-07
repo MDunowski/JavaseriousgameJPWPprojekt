@@ -35,15 +35,21 @@ public class ZapisPostepow {
     private final File plik;
     private final Properties wlasciwosci = new Properties();
 
+    /** Tworzy zapis w domyślnym pliku ~/.pokerowy-analityk/postep.properties i wczytuje go. */
     public ZapisPostepow() {
         this(new File(new File(System.getProperty("user.home"), ".pokerowy-analityk"), "postep.properties"));
     }
 
+    /**
+     * Tworzy zapis w podanym pliku i wczytuje go.
+     * @param plik plik z postępami
+     */
     public ZapisPostepow(File plik) {
         this.plik = plik;
         wczytaj();
     }
 
+    /** Zwraca plik z postępami. */
     public File getPlik() {
         return plik;
     }
@@ -63,6 +69,7 @@ public class ZapisPostepow {
         }
     }
 
+    /** Zapisuje postępy do pliku. */
     public synchronized void zapisz() {
         OutputStream out = null;
         try {
@@ -79,6 +86,10 @@ public class ZapisPostepow {
         }
     }
 
+    /**
+     * Dolicza wynik decyzji do postępów i od razu zapisuje plik.
+     * @param r wynik decyzji
+     */
     public void zapiszDecyzje(WynikDecyzji r) {
         zwieksz(ROZDANIA, 1);
         if (r.getOcena() == Ocena.OPTYMALNA) {
@@ -117,38 +128,47 @@ public class ZapisPostepow {
         zapisz();
     }
 
+    /** Zwraca liczbę rozegranych rozdań. */
     public int getRozdania() {
         return pobierzInt(ROZDANIA);
     }
 
+    /** Zwraca liczbę decyzji optymalnych. */
     public int getOptymalne() {
         return pobierzInt(OPTYMALNA);
     }
 
+    /** Zwraca liczbę decyzji dopuszczalnych. */
     public int getDopuszczalne() {
         return pobierzInt(DOPUSZCZALNA);
     }
 
+    /** Zwraca liczbę błędnych decyzji. */
     public int getBledy() {
         return pobierzInt(BLEDY);
     }
 
+    /** Zwraca liczbę przekroczeń czasu. */
     public int getPrzekroczenia() {
         return pobierzInt(PRZEKROCZENIA);
     }
 
+    /** Zwraca sumę punktów ze wszystkich sesji. */
     public int getPunktyLacznie() {
         return pobierzInt(PUNKTY_LACZNIE);
     }
 
+    /** Zwraca najlepszy wynik pojedynczej sesji. */
     public int getNajlepszyWynik() {
         return pobierzInt(NAJLEPSZY_WYNIK);
     }
 
+    /** Zwraca liczbę zakończonych sesji. */
     public int getSesje() {
         return pobierzInt(SESJE);
     }
 
+    /** Zwraca sumę utraconego EV (w żetonach). */
     public double getStraconeEv() {
         return pobierzDouble(STRACONE_EV, 0);
     }
@@ -159,14 +179,17 @@ public class ZapisPostepow {
         return n == 0 ? -1 : pobierzDouble(SUMA_CZASU, 0) / n;
     }
 
+    /** Zwraca średni czas poprawnej decyzji w ostatniej sesji (s) lub -1. */
     public double getSredniCzasOstatniejSesji() {
         return pobierzDouble(OSTATNI_SREDNI_CZAS, -1);
     }
 
+    /** Zwraca średni czas poprawnej decyzji w poprzedniej sesji (s) lub -1. */
     public double getSredniCzasPoprzedniejSesji() {
         return pobierzDouble(POPRZEDNI_SREDNI_CZAS, -1);
     }
 
+    /** Usuwa wszystkie zapisane postępy. */
     public void wyzeruj() {
         wlasciwosci.clear();
         zapisz();

@@ -12,6 +12,10 @@ public class StatystykiSesji {
     private int najlepszaSeria;
     private double straconeEv;
 
+    /**
+     * Dopisuje wynik decyzji i aktualizuje wynik, serię i utracone EV.
+     * @param r wynik decyzji
+     */
     public void dodaj(WynikDecyzji r) {
         wyniki.add(r);
         wynik += r.getPunkty();
@@ -24,14 +28,21 @@ public class StatystykiSesji {
         }
     }
 
+    /** Zwraca listę wyników decyzji w kolejności. */
     public List<WynikDecyzji> getWyniki() {
         return wyniki;
     }
 
+    /** Zwraca liczbę rozegranych rozdań. */
     public int getRozdania() {
         return wyniki.size();
     }
 
+    /**
+     * Zwraca liczbę decyzji z daną oceną.
+     * @param g ocena
+     * @return liczba decyzji
+     */
     public int liczba(Ocena g) {
         int n = 0;
         for (int i = 0; i < wyniki.size(); i++) {
@@ -42,18 +53,22 @@ public class StatystykiSesji {
         return n;
     }
 
+    /** Zwraca łączny wynik punktowy. */
     public int getWynik() {
         return wynik;
     }
 
+    /** Zwraca bieżącą serię decyzji optymalnych. */
     public int getSeria() {
         return seria;
     }
 
+    /** Zwraca najdłuższą serię decyzji optymalnych. */
     public int getNajlepszaSeria() {
         return najlepszaSeria;
     }
 
+    /** Zwraca sumę utraconego EV (w żetonach). */
     public double getStraconeEv() {
         return straconeEv;
     }

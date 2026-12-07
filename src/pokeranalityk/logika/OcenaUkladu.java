@@ -26,10 +26,20 @@ public final class OcenaUkladu {
     private OcenaUkladu() {
     }
 
+    /**
+     * Zwraca polską nazwę kategorii układu.
+     * @param kategoria numer kategorii 0–8
+     * @return nazwa, np. „Strit”
+     */
     public static String nazwaKategorii(int kategoria) {
         return NAZWY_KATEGORII[kategoria];
     }
 
+    /**
+     * Wyciąga kategorię układu z wyniku oceny.
+     * @param wynik wynik metody ocen
+     * @return kategoria 0–8
+     */
     public static int kategoria(int wynik) {
         return wynik >>> 20;
     }

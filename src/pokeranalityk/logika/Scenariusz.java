@@ -31,6 +31,7 @@ public class Scenariusz {
     private Zakres zakresPrzeciwnika;
     private Analiza analiza;
 
+    /** Tworzy scenariusz rozdania. */
     public Scenariusz(int numerRozdania, Ulica ulica, int[] kartyGracza, int[] kartyWspolne, int pula, int zaklad,
                     int zetonyGracza, Przeciwnik przeciwnik, List<Przeciwnik> przeciwnicy, int[] kartyPrzeciwnika,
                     int miejsceDealera) {
@@ -47,26 +48,32 @@ public class Scenariusz {
         this.miejsceDealera = miejsceDealera;
     }
 
+    /** Zwraca numer rozdania. */
     public int getNumerRozdania() {
         return numerRozdania;
     }
 
+    /** Zwraca etap rozdania. */
     public Ulica getUlica() {
         return ulica;
     }
 
+    /** Zwraca karty gracza (indeksy). */
     public int[] getKartyGracza() {
         return kartyGracza;
     }
 
+    /** Zwraca karty wspólne (indeksy). */
     public int[] getKartyWspolne() {
         return kartyWspolne;
     }
 
+    /** Zwraca pulę przed zakładem przeciwnika. */
     public int getPula() {
         return pula;
     }
 
+    /** Zwraca zakład przeciwnika (kwotę do sprawdzenia). */
     public int getZaklad() {
         return zaklad;
     }
@@ -76,30 +83,37 @@ public class Scenariusz {
         return pula + zaklad;
     }
 
+    /** Zwraca liczbę żetonów gracza. */
     public int getZetonyGracza() {
         return zetonyGracza;
     }
 
+    /** Zwraca przeciwnika, który postawił zakład. */
     public Przeciwnik getPrzeciwnik() {
         return przeciwnik;
     }
 
+    /** Zwraca wszystkich przeciwników przy stole. */
     public List<Przeciwnik> getPrzeciwnicy() {
         return przeciwnicy;
     }
 
+    /** Zwraca karty przeciwnika (odkrywane po decyzji). */
     public int[] getKartyPrzeciwnika() {
         return kartyPrzeciwnika;
     }
 
+    /** Zwraca numer miejsca z przyciskiem dealera. */
     public int getMiejsceDealera() {
         return miejsceDealera;
     }
 
+    /** Zwraca listę akcji, które doprowadziły do tej sytuacji. */
     public List<String> getHistoriaAkcji() {
         return historiaAkcji;
     }
 
+    /** Zwraca liczbę graczy, którzy nie spasowali (łącznie z graczem). */
     public int getAktywniGracze() {
         int aktywni = 1;
         for (int i = 0; i < przeciwnicy.size(); i++) {
@@ -120,18 +134,22 @@ public class Scenariusz {
         return zaklad / (double) (pula + 2 * zaklad);
     }
 
+    /** Zwraca ważony zakres rąk przeciwnika. */
     public Zakres getZakresPrzeciwnika() {
         return zakresPrzeciwnika;
     }
 
+    /** Ustawia ważony zakres rąk przeciwnika. */
     void setZakresPrzeciwnika(Zakres zakresPrzeciwnika) {
         this.zakresPrzeciwnika = zakresPrzeciwnika;
     }
 
+    /** Zwraca analizę matematyczną scenariusza. */
     public Analiza getAnaliza() {
         return analiza;
     }
 
+    /** Ustawia analizę matematyczną scenariusza. */
     void setAnaliza(Analiza analiza) {
         this.analiza = analiza;
     }

@@ -14,10 +14,18 @@ public final class TekstyPomocy {
     private TekstyPomocy() {
     }
 
+    /**
+     * Pokazuje okno z instrukcją „Jak grać?”.
+     * @param rodzic komponent, nad którym pojawi się okno
+     */
     public static void pokazInstrukcje(Component rodzic) {
         OknoInformacji.pokaz(rodzic, "Jak grać?", htmlInstrukcji(), new String[] {"Rozumiem"}, 600, 600);
     }
 
+    /**
+     * Zwraca treść instrukcji w HTML.
+     * @return HTML instrukcji
+     */
     static String htmlInstrukcji() {
         return "<h2 style='color:#F0C450'>Jak grać?</h2>"
                 + "<p>Przeciwnik stawia zakład. Masz chwilę, żeby wybrać <b>CALL</b>, <b>FOLD</b> albo "
@@ -42,6 +50,13 @@ public final class TekstyPomocy {
                 + "Oceniamy decyzję, a nie to, czy akurat wygrałbyś rozdanie.</p>";
     }
 
+    /**
+     * Zwraca podsumowanie zakończonej sesji w HTML.
+     * @param s statystyki sesji
+     * @param d poziom trudności
+     * @param p zapisane postępy
+     * @return HTML podsumowania
+     */
     static String htmlPodsumowania(StatystykiSesji s, PoziomTrudnosci d, ZapisPostepow p) {
         StringBuilder sb = new StringBuilder();
         sb.append("<h2 style='color:#F0C450'>Podsumowanie sesji</h2>");
@@ -82,6 +97,11 @@ public final class TekstyPomocy {
         return sb.toString();
     }
 
+    /**
+     * Zwraca zestawienie wszystkich zapisanych postępów w HTML.
+     * @param p zapisane postępy
+     * @return HTML postępów
+     */
     static String htmlPostepow(ZapisPostepow p) {
         StringBuilder sb = new StringBuilder();
         sb.append("<h2 style='color:#F0C450'>Twoje postępy</h2>");

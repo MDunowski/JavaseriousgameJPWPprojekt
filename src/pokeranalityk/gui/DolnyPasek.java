@@ -33,6 +33,7 @@ public class DolnyPasek extends JPanel {
     private String tekstWyniku = "0";
     private int wybranaWielkosc = 1;
 
+    /** Tworzy dolny pasek z przyciskami decyzji, wyborem wielkości przebicia i przyciskiem MENU. */
     public DolnyPasek() {
         setLayout(null);
         setPreferredSize(new Dimension(1024, WYSOKOSC));
@@ -65,6 +66,10 @@ public class DolnyPasek extends JPanel {
         wybierzWielkosc(1);
     }
 
+    /**
+     * Zaznacza wybraną wielkość przebicia (2x, 2.5x, 3x, 4x) i powiadamia o zmianie.
+     * @param idx indeks wielkości w tablicy WIELKOSCI
+     */
     public void wybierzWielkosc(int idx) {
         wybranaWielkosc = idx;
         for (int i = 0; i < przyciskiWielkosci.length; i++) {
@@ -73,10 +78,12 @@ public class DolnyPasek extends JPanel {
         firePropertyChange("raiseSize", -1, idx);
     }
 
+    /** Zwraca wybrany mnożnik przebicia (2, 2.5, 3 lub 4). */
     public double getWybranyMnoznik() {
         return WIELKOSCI[wybranaWielkosc];
     }
 
+    /** Włącza lub wyłącza przyciski decyzji. */
     public void setDecyzjaAktywna(boolean wlaczony) {
         przyciskCall.setEnabled(wlaczony);
         przyciskFold.setEnabled(wlaczony);
@@ -87,16 +94,19 @@ public class DolnyPasek extends JPanel {
         }
     }
 
+    /** Ustawia tekst pola POZIOM. */
     public void setTekstPoziomu(String tekstPoziomu) {
         this.tekstPoziomu = tekstPoziomu;
         repaint();
     }
 
+    /** Ustawia tekst pola WYNIK. */
     public void setTekstWyniku(String tekstWyniku) {
         this.tekstWyniku = tekstWyniku;
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());

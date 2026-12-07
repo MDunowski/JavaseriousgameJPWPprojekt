@@ -17,10 +17,17 @@ public class WyswietlaczCzasu extends JComponent {
     private double limit = 1;
     private boolean trwa;
 
+    /** Tworzy wyświetlacz stopera. */
     public WyswietlaczCzasu() {
         setOpaque(false);
     }
 
+    /**
+     * Ustawia stan stopera i odrysowuje go.
+     * @param pozostalo pozostały czas w sekundach
+     * @param limit limit czasu w sekundach
+     * @param trwa czy odliczanie trwa
+     */
     public void aktualizuj(double pozostalo, double limit, boolean trwa) {
         this.pozostalo = Math.max(0, pozostalo);
         this.limit = limit;
@@ -28,6 +35,7 @@ public class WyswietlaczCzasu extends JComponent {
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());

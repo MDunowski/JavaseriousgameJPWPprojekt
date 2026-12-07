@@ -52,31 +52,38 @@ public enum TypGracza {
         this.wtsdMax = wtsdMax;
     }
 
+    /** Zwraca etykietę do wyświetlenia. */
     public String getEtykieta() {
         return etykieta;
     }
 
+    /** Zwraca opis. */
     public String getOpis() {
         return opis;
     }
 
+    /** Losuje VPIP z przedziału typowego dla tego stylu gry. */
     public int losujVpip(Random los) {
         return zPrzedzialu(los, vpipMin, vpipMax);
     }
 
+    /** Losuje PFR (nie większe niż VPIP). */
     public int losujPfr(Random los, int vpip) {
         return Math.min(vpip, zPrzedzialu(los, pfrMin, pfrMax));
     }
 
+    /** Losuje częstość 3-betów. */
     public int losujTrzyBet(Random los) {
         return zPrzedzialu(los, trzyBetMin, trzyBetMax);
     }
 
+    /** Losuje współczynnik agresji AF. */
     public double losujAf(Random los) {
         double v = afMin + los.nextDouble() * (afMax - afMin);
         return Math.round(v * 10.0) / 10.0;
     }
 
+    /** Losuje WTSD (jak często dochodzi do showdownu). */
     public int losujWtsd(Random los) {
         return zPrzedzialu(los, wtsdMin, wtsdMax);
     }

@@ -25,30 +25,37 @@ public enum PoziomTrudnosci {
         this.mnoznikPunktow = mnoznikPunktow;
     }
 
+    /** Zwraca numer poziomu (1–3). */
     public int getPoziom() {
         return poziom;
     }
 
+    /** Zwraca etykietę do wyświetlenia. */
     public String getEtykieta() {
         return etykieta;
     }
 
+    /** Zwraca limit czasu na decyzję w sekundach. */
     public int getLimitCzasuSek() {
         return limitCzasuSek;
     }
 
+    /** Sprawdza, czy na tym poziomie gra pokazuje equity gracza. */
     public boolean czyPokazEquity() {
         return pokazEquity;
     }
 
+    /** Sprawdza, czy na tym poziomie gra pokazuje potrzebne equity (pot odds). */
     public boolean czyPokazPotOdds() {
         return pokazPotOdds;
     }
 
+    /** Zwraca mnożnik punktów dla tego poziomu. */
     public double getMnoznikPunktow() {
         return mnoznikPunktow;
     }
 
+    /** Zwraca opis. */
     public String getOpis() {
         StringBuilder sb = new StringBuilder();
         sb.append(limitCzasuSek).append(" s na decyzję");

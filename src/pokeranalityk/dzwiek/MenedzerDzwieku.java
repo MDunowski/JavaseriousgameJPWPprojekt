@@ -16,6 +16,7 @@ public class MenedzerDzwieku {
     /** Muzyka, która powinna teraz grać (null = cisza). */
     private KlipDzwiekowy biezacy;
 
+    /** Tworzy menedżera i w tle wczytuje wszystkie pliki dźwiękowe. */
     public MenedzerDzwieku() {
         muzykaMenu.wczytajWTle();
         muzykaGry.wczytajWTle();
@@ -23,30 +24,36 @@ public class MenedzerDzwieku {
         dzwiekZle.wczytajWTle();
     }
 
+    /** Przełącza muzykę w tle na muzykę menu głównego. */
     public void grajMuzykeMenu() {
         zmienMuzyke(muzykaMenu);
     }
 
+    /** Przełącza muzykę w tle na muzykę rozgrywki. */
     public void grajMuzykeGry() {
         zmienMuzyke(muzykaGry);
     }
 
+    /** Odtwarza efekt dobrej decyzji (gdy dźwięk jest włączony). */
     public void zagrajDobrze() {
         if (wlaczony) {
             dzwiekDobrze.zagrajRaz();
         }
     }
 
+    /** Odtwarza efekt błędnej decyzji lub końca czasu (gdy dźwięk jest włączony). */
     public void zagrajZle() {
         if (wlaczony) {
             dzwiekZle.zagrajRaz();
         }
     }
 
+    /** Sprawdza, czy dźwięk jest włączony. */
     public boolean czyWlaczony() {
         return wlaczony;
     }
 
+    /** Włącza lub wyłącza cały dźwięk (muzykę i efekty). */
     public void setWlaczony(boolean wlaczony) {
         this.wlaczony = wlaczony;
         if (biezacy != null) {
@@ -58,6 +65,7 @@ public class MenedzerDzwieku {
         }
     }
 
+    /** Zwalnia wszystkie klipy dźwiękowe przy zamykaniu gry. */
     public void zamknij() {
         muzykaMenu.zamknij();
         muzykaGry.zamknij();

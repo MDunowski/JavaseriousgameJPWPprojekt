@@ -21,22 +21,27 @@ public final class Karta {
         this.indeks = indeks;
     }
 
+    /** Zwraca kartę o podanym indeksie 0–51. */
     public static Karta z(int indeks) {
         return WSZYSTKIE[indeks];
     }
 
+    /** Zwraca kartę o podanej randze i kolorze. */
     public static Karta z(int ranga, Kolor kolor) {
         return WSZYSTKIE[(ranga - 2) * 4 + kolor.ordinal()];
     }
 
+    /** Zwraca rangę (2–14) karty o podanym indeksie. */
     public static int rangaZ(int indeks) {
         return indeks / 4 + 2;
     }
 
+    /** Zwraca numer koloru (0–3) karty o podanym indeksie. */
     public static int kolorZ(int indeks) {
         return indeks % 4;
     }
 
+    /** Zwraca indeks karty (0–51). */
     public int getIndeks() {
         return indeks;
     }
@@ -46,10 +51,12 @@ public final class Karta {
         return rangaZ(indeks);
     }
 
+    /** Zwraca kolor karty. */
     public Kolor getKolor() {
         return Kolor.values()[kolorZ(indeks)];
     }
 
+    /** Zwraca znak rangi, np. T dla dziesiątki i A dla asa. */
     public static char znakRangi(int ranga) {
         return ZNAKI_RANG.charAt(ranga - 2);
     }
@@ -60,6 +67,7 @@ public final class Karta {
         return r == 10 ? "10" : String.valueOf(znakRangi(r));
     }
 
+    /** Zwraca zapis karty, np. „A♠”. */
     @Override
     public String toString() {
         return znakRangi(getRanga()) + getKolor().getSymbol();

@@ -31,6 +31,12 @@ public final class AnalizatorEV {
     private AnalizatorEV() {
     }
 
+    /**
+     * Liczy pełną analizę scenariusza: equity, pot odds i EV wszystkich decyzji.
+     * @param sc scenariusz
+     * @param los generator liczb losowych
+     * @return analiza scenariusza
+     */
     public static Analiza analizuj(Scenariusz sc, Random los) {
         return analizuj(sc, los, ITERACJE_GLOWNE, ITERACJE_PRZEBICIA);
     }
@@ -40,6 +46,14 @@ public final class AnalizatorEV {
         return KalkulatorEquity.oblicz(sc.getKartyGracza(), sc.getKartyWspolne(), sc.getZakresPrzeciwnika(), 800, los);
     }
 
+    /**
+     * Liczy analizę z podaną liczbą iteracji Monte Carlo.
+     * @param sc scenariusz
+     * @param los generator liczb losowych
+     * @param iterGlowne iteracje dla equity
+     * @param iterPrzebicia iteracje dla każdego wariantu przebicia
+     * @return analiza scenariusza
+     */
     static Analiza analizuj(Scenariusz sc, Random los, int iterGlowne, int iterPrzebicia) {
         int[] gracz = sc.getKartyGracza();
         int[] kartyWspolne = sc.getKartyWspolne();
@@ -131,6 +145,12 @@ public final class AnalizatorEV {
         return outy;
     }
 
+    /**
+     * Zwraca nazwę układu gracza na stole (np. „Top para”).
+     * @param gracz karty gracza
+     * @param kartyWspolne karty wspólne
+     * @return nazwa układu
+     */
     static String nazwaUkladu(int[] gracz, int[] kartyWspolne) {
         int[] karty = new int[2 + kartyWspolne.length];
         karty[0] = gracz[0];
@@ -159,6 +179,11 @@ public final class AnalizatorEV {
         return nazwa;
     }
 
+    /**
+     * Zwraca opis ręki startowej, np. „AKs (top 3% rąk)”.
+     * @param gracz karty gracza
+     * @return opis ręki
+     */
     static String nazwaPreflop(int[] gracz) {
         int r1 = Karta.rangaZ(gracz[0]);
         int r2 = Karta.rangaZ(gracz[1]);

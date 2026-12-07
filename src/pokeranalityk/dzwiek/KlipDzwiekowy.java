@@ -26,6 +26,11 @@ public class KlipDzwiekowy {
     private boolean wczytywanie;
     private boolean grajWPetli;
 
+    /**
+     * Tworzy klip dla pliku z folderu „muzyka”.
+     * @param nazwaPliku nazwa pliku WAV, np. menu.wav
+     * @param wzmocnienieDb głośność w decybelach (wartość ujemna = ciszej)
+     */
     public KlipDzwiekowy(String nazwaPliku, float wzmocnienieDb) {
         this.nazwaPliku = nazwaPliku;
         this.wzmocnienieDb = wzmocnienieDb;
@@ -67,6 +72,7 @@ public class KlipDzwiekowy {
         }
     }
 
+    /** Zatrzymuje odtwarzanie i wyłącza odtwarzanie w pętli. */
     public synchronized void zatrzymaj() {
         grajWPetli = false;
         if (klip != null && klip.isRunning()) {
@@ -74,6 +80,7 @@ public class KlipDzwiekowy {
         }
     }
 
+    /** Zatrzymuje dźwięk i zwalnia zasoby karty dźwiękowej. */
     public synchronized void zamknij() {
         if (klip != null) {
             klip.stop();

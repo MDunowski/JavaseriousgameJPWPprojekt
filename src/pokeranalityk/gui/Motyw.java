@@ -33,10 +33,21 @@ public final class Motyw {
     private Motyw() {
     }
 
+    /**
+     * Zwraca czcionkę bezszeryfową w podanym stylu i rozmiarze.
+     * @param style styl, np. Font.BOLD
+     * @param size rozmiar w punktach
+     * @return czcionka
+     */
     public static Font czcionka(int style, float size) {
         return new Font(NAZWA_CZCIONKI, style, Math.round(size));
     }
 
+    /**
+     * Włącza wygładzanie krawędzi i tekstu dla podanego kontekstu graficznego.
+     * @param g kontekst graficzny
+     * @return ten sam kontekst jako Graphics2D
+     */
     public static Graphics2D wygladz(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -54,6 +65,12 @@ public final class Motyw {
         g2.drawRoundRect(x, y, w - 1, h - 1, 12, 12);
     }
 
+    /**
+     * Zwraca kolor z podaną przezroczystością.
+     * @param c kolor bazowy
+     * @param alpha krycie 0–255
+     * @return nowy kolor
+     */
     public static Color zPrzezroczystoscia(Color c, int alpha) {
         return new Color(c.getRed(), c.getGreen(), c.getBlue(), alpha);
     }

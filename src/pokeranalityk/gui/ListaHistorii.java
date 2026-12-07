@@ -21,20 +21,27 @@ public class ListaHistorii extends JComponent {
 
     private final List<WynikDecyzji> pozycje = new ArrayList<WynikDecyzji>();
 
+    /** Tworzy pustą listę historii decyzji. */
     public ListaHistorii() {
         setOpaque(false);
     }
 
+    /**
+     * Dodaje wynik decyzji na początek listy.
+     * @param r wynik ocenionej decyzji
+     */
     public void dodaj(WynikDecyzji r) {
         pozycje.add(0, r);
         repaint();
     }
 
+    /** Usuwa wszystkie pozycje z listy. */
     public void wyczysc() {
         pozycje.clear();
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());
@@ -72,6 +79,11 @@ public class ListaHistorii extends JComponent {
         g2.dispose();
     }
 
+    /**
+     * Zwraca kolor odpowiadający ocenie decyzji (zielony, żółty lub czerwony).
+     * @param g ocena decyzji
+     * @return kolor oceny
+     */
     static Color barwa(Ocena g) {
         switch (g) {
             case OPTYMALNA:

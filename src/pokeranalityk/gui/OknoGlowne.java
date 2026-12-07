@@ -28,6 +28,7 @@ public class OknoGlowne extends JFrame {
     private final EkranMenu ekranMenu;
     private final EkranGry ekranGry;
 
+    /** Tworzy główne okno o stałym rozmiarze 1024 × 768 z ekranem menu i ekranem gry. */
     public OknoGlowne() {
         super("Pokerowy Analityk – poligon Texas Hold'em");
         setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -51,31 +52,37 @@ public class OknoGlowne extends JFrame {
         dzwiek.grajMuzykeMenu();
     }
 
+    /** Zwraca menedżera dźwięku. */
     public MenedzerDzwieku getDzwiek() {
         return dzwiek;
     }
 
+    /** Zwraca poziom trudności. */
     public PoziomTrudnosci getPoziomTrudnosci() {
         return poziomTrudnosci;
     }
 
+    /** Ustawia poziom trudności. */
     public void setPoziomTrudnosci(PoziomTrudnosci poziomTrudnosci) {
         this.poziomTrudnosci = poziomTrudnosci;
         ekranMenu.odswiezPoziom();
     }
 
+    /** Przełącza na ekran gry i rozpoczyna sesję na wybranym poziomie. */
     public void rozpocznijGre() {
         dzwiek.grajMuzykeGry();
         karty.show(korzen, "game");
         ekranGry.rozpocznijSesje(poziomTrudnosci);
     }
 
+    /** Wraca do menu głównego i włącza muzykę menu. */
     public void pokazMenu() {
         ekranMenu.odswiezPoziom();
         karty.show(korzen, "menu");
         dzwiek.grajMuzykeMenu();
     }
 
+    /** Pokazuje okno z zapisanymi postępami gracza (z opcją ich wyzerowania). */
     public void pokazPostepy() {
         int wybor = OknoInformacji.pokaz(ekranMenu, "Twoje postępy", TekstyPomocy.htmlPostepow(postepy),
                 new String[] {"Wyzeruj postępy", "Zamknij"}, 520, 480);
@@ -88,6 +95,7 @@ public class OknoGlowne extends JFrame {
         }
     }
 
+    /** Zapisuje postępy, zwalnia dźwięk i zamyka aplikację. */
     public void zamknijAplikacje() {
         ekranGry.zapiszPrzyWyjsciu();
         dzwiek.zamknij();

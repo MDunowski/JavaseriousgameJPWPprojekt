@@ -24,10 +24,19 @@ public class GeneratorScenariuszy {
 
     private final Random los;
 
+    /**
+     * Tworzy generator.
+     * @param los generator liczb losowych
+     */
     public GeneratorScenariuszy(Random los) {
         this.los = los;
     }
 
+    /**
+     * Losuje kilka scenariuszy i częściej wybiera ten z decyzją „na granicy”, po czym liczy dla niego analizę.
+     * @param numerRozdania numer rozdania w sesji
+     * @return scenariusz z analizą
+     */
     public Scenariusz generuj(int numerRozdania) {
         Scenariusz najlepsze = null;
         double najlepszaBliskosc = Double.MAX_VALUE;

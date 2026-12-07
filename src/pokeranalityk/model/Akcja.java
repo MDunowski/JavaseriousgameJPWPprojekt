@@ -12,6 +12,7 @@ public enum Akcja {
         this.etykieta = etykieta;
     }
 
+    /** Zwraca etykietę do wyświetlenia. */
     public String getEtykieta() {
         return etykieta;
     }

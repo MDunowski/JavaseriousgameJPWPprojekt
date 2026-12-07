@@ -15,14 +15,17 @@ public enum Ocena {
         this.symbol = symbol;
     }
 
+    /** Zwraca etykietę do wyświetlenia. */
     public String getEtykieta() {
         return etykieta;
     }
 
+    /** Zwraca symbol koloru, np. ♠. */
     public String getSymbol() {
         return symbol;
     }
 
+    /** Sprawdza, czy decyzja jest optymalna. */
     public boolean czyPoprawna() {
         return this == OPTYMALNA;
     }

@@ -22,6 +22,12 @@ public class PrzyciskPokerowy extends JButton {
     private boolean zaznaczony;
     private String podpis;
 
+    /**
+     * Tworzy przycisk o podanym kolorze i rozmiarze czcionki.
+     * @param tekst napis
+     * @param kolorBazowy kolor tła
+     * @param rozmiarCzcionki rozmiar czcionki
+     */
     public PrzyciskPokerowy(String tekst, Color kolorBazowy, float rozmiarCzcionki) {
         super(tekst);
         this.kolorBazowy = kolorBazowy;
@@ -47,6 +53,14 @@ public class PrzyciskPokerowy extends JButton {
         });
     }
 
+    /**
+     * Tworzy przycisk o stałym rozmiarze.
+     * @param tekst napis
+     * @param kolorBazowy kolor tła
+     * @param rozmiarCzcionki rozmiar czcionki
+     * @param w szerokość w pikselach
+     * @param h wysokość w pikselach
+     */
     public PrzyciskPokerowy(String tekst, Color kolorBazowy, float rozmiarCzcionki, int w, int h) {
         this(tekst, kolorBazowy, rozmiarCzcionki);
         Dimension d = new Dimension(w, h);
@@ -55,17 +69,20 @@ public class PrzyciskPokerowy extends JButton {
         setMaximumSize(d);
     }
 
+    /** Ustawia kolor tła przycisku. */
     public void setKolorBazowy(Color kolorBazowy) {
         this.kolorBazowy = kolorBazowy;
         repaint();
     }
 
+    /** Zaznacza lub odznacza przycisk. */
     @Override
     public void setSelected(boolean zaznaczony) {
         this.zaznaczony = zaznaczony;
         repaint();
     }
 
+    /** Sprawdza, czy przycisk jest zaznaczony (złota ramka). */
     @Override
     public boolean isSelected() {
         return zaznaczony;
@@ -77,6 +94,7 @@ public class PrzyciskPokerowy extends JButton {
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());

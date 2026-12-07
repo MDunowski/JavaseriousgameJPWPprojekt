@@ -76,6 +76,11 @@ public class EkranGry extends JPanel {
     private long poczatekOdcinka;
     private double uplynieteWczesniej;
 
+    /**
+     * Tworzy ekran gry: panele boczne, stół, nakładkę oceny i dolny pasek.
+     * @param oknoGlowne główne okno aplikacji
+     * @param postepy obiekt zapisu postępów gracza
+     */
     public EkranGry(OknoGlowne oknoGlowne, ZapisPostepow postepy) {
         super(new BorderLayout());
         this.oknoGlowne = oknoGlowne;
@@ -186,6 +191,10 @@ public class EkranGry extends JPanel {
 
     // ------------------------------------------------------------------ przebieg gry
 
+    /**
+     * Rozpoczyna nową sesję treningową na wybranym poziomie i pokazuje pierwsze rozdanie.
+     * @param poziomTrudnosci poziom trudności sesji
+     */
     public void rozpocznijSesje(PoziomTrudnosci poziomTrudnosci) {
         sesja = new SesjaGry(poziomTrudnosci);
         historia.wyczysc();
@@ -195,6 +204,7 @@ public class EkranGry extends JPanel {
         nastepneRozdanie();
     }
 
+    /** Sprawdza, czy trwa sesja z co najmniej jedną decyzją. */
     public boolean czyAktywnaSesja() {
         return sesja != null && sesja.getStatystyki().getRozdania() > 0;
     }
@@ -378,10 +388,12 @@ public class EkranGry extends JPanel {
             + "<b>PFR</b> – jak często podbija przed flopem<br>"
             + "<b>AF</b> – agresja: niski = bet to zwykle silna ręka, wysoki = dużo blefów";
 
+    /** Formatuje ułamek jako procent bez miejsc po przecinku (0.253 → „25%”). */
     static String proc0(double v) {
         return Math.round(v * 100) + "%";
     }
 
+    /** Formatuje ułamek jako procent z jednym miejscem po przecinku (0.253 → „25.3%”). */
     static String proc(double v) {
         return String.format(Locale.US, "%.1f%%", v * 100);
     }

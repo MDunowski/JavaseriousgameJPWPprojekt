@@ -23,14 +23,17 @@ public class ListaInformacji extends JComponent {
     private final List<Boolean> wyroznienia = new ArrayList<Boolean>();
     private int wysokoscWiersza = 17;
 
+    /** Tworzy pustą listę wierszy informacyjnych. */
     public ListaInformacji() {
         setOpaque(false);
     }
 
+    /** Ustawia wysokość wiersza w pikselach. */
     public void setWysokoscWiersza(int wysokoscWiersza) {
         this.wysokoscWiersza = wysokoscWiersza;
     }
 
+    /** Usuwa wszystkie pozycje z listy. */
     public void wyczysc() {
         wiersze.clear();
         barwy.clear();
@@ -38,10 +41,22 @@ public class ListaInformacji extends JComponent {
         repaint();
     }
 
+    /**
+     * Dodaje wiersz „etykieta: wartość” w domyślnym kolorze.
+     * @param etykieta tekst po lewej
+     * @param wartosc tekst po prawej
+     */
     public void dodaj(String etykieta, String wartosc) {
         dodaj(etykieta, wartosc, Motyw.TEKST, false);
     }
 
+    /**
+     * Dodaje wiersz o podanym kolorze, opcjonalnie wyróżniony.
+     * @param etykieta tekst po lewej
+     * @param wartosc tekst po prawej lub null dla wiersza bez wartości
+     * @param barwa kolor wartości
+     * @param wyroznienie czy wiersz ma być podświetlony
+     */
     public void dodaj(String etykieta, String wartosc, Color barwa, boolean wyroznienie) {
         wiersze.add(new String[] {etykieta, wartosc});
         barwy.add(barwa);
@@ -49,6 +64,7 @@ public class ListaInformacji extends JComponent {
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());

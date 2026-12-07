@@ -16,6 +16,7 @@ public class WynikDecyzji {
     private final List<String> wskazowki;
     private final String podsumowanie;
 
+    /** Tworzy wynik oceny decyzji. */
     public WynikDecyzji(Scenariusz scenariusz, Decyzja decyzja, Ocena ocena, double evWybrane,
                           double evNajlepsze, int punkty, List<String> wskazowki, String podsumowanie) {
         this.scenariusz = scenariusz;
@@ -33,22 +34,27 @@ public class WynikDecyzji {
         return podsumowanie;
     }
 
+    /** Zwraca scenariusz rozdania. */
     public Scenariusz getScenariusz() {
         return scenariusz;
     }
 
+    /** Zwraca ocenioną decyzję. */
     public Decyzja getDecyzja() {
         return decyzja;
     }
 
+    /** Zwraca ocenę decyzji. */
     public Ocena getOcena() {
         return ocena;
     }
 
+    /** Zwraca EV decyzji wybranej przez gracza. */
     public double getEvWybrane() {
         return evWybrane;
     }
 
+    /** Zwraca EV najlepszej decyzji. */
     public double getEvNajlepsze() {
         return evNajlepsze;
     }
@@ -58,10 +64,12 @@ public class WynikDecyzji {
         return Math.max(0, evNajlepsze - evWybrane);
     }
 
+    /** Zwraca przyznane punkty. */
     public int getPunkty() {
         return punkty;
     }
 
+    /** Zwraca akapity pełnej wskazówki edukacyjnej. */
     public List<String> getWskazowki() {
         return wskazowki;
     }

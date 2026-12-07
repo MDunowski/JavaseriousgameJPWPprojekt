@@ -17,6 +17,12 @@ public class PanelSekcji extends JPanel {
 
     private final String tytul;
 
+    /**
+     * Tworzy panel boczny z ramką i tytułem.
+     * @param tytul tytuł sekcji
+     * @param zawartosc komponent wewnątrz panelu
+     * @param height stała wysokość w pikselach lub 0, by panel wypełnił resztę miejsca
+     */
     public PanelSekcji(String tytul, JComponent zawartosc, int height) {
         super(new BorderLayout());
         this.tytul = tytul;
@@ -29,6 +35,7 @@ public class PanelSekcji extends JPanel {
         }
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());

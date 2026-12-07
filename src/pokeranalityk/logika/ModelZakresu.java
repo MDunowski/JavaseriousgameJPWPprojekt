@@ -19,7 +19,7 @@ public final class ModelZakresu {
     /**
      * Zakres rąk, z którymi przeciwnik betuje (postflop) lub podbija (preflop).
      *
-     * @param dead karty wykluczone (karty gracza i karty wspólne)
+     * @param martwe karty wykluczone (karty gracza i karty wspólne)
      */
     public static Zakres zakresZakladu(Przeciwnik v, Ulica ulica, int[] kartyWspolne, int[] martwe) {
         boolean[] uzyte = new boolean[52];
@@ -81,7 +81,7 @@ public final class ModelZakresu {
      * przebiciem. Pasywni i luźni gracze bronią się częściej (rzadko pasują),
      * agresywni mają w zakładach więcej blefów, więc częściej rezygnują.
      *
-     * @param multiplier wielkość przebicia jako wielokrotność jego zakładu
+     * @param mnoznik wielkość przebicia jako wielokrotność jego zakładu
      */
     public static double czescBroniona(Przeciwnik v, Ulica ulica, double mnoznik) {
         if (ulica == Ulica.PREFLOP) {
@@ -139,6 +139,13 @@ public final class ModelZakresu {
         return premia;
     }
 
+    /**
+     * Sprawdza, czy ręka ma projekt koloru (4 karty w jednym kolorze, w tym karta z ręki).
+     * @param h1 pierwsza karta ręki
+     * @param h2 druga karta ręki
+     * @param kartyWspolne karty wspólne
+     * @return true, gdy jest projekt koloru
+     */
     static boolean maProjektKoloru(int h1, int h2, int[] kartyWspolne) {
         int[] liczbaKolorow = new int[4];
         for (int i = 0; i < kartyWspolne.length; i++) {
@@ -205,6 +212,7 @@ public final class ModelZakresu {
         return lo;
     }
 
+    /** Ogranicza wartość do przedziału [min, max]. */
     static double ogranicz(double v, double min, double max) {
         return Math.max(min, Math.min(max, v));
     }

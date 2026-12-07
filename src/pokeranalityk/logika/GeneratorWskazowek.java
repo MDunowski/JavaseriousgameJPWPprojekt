@@ -16,6 +16,15 @@ public final class GeneratorWskazowek {
     private GeneratorWskazowek() {
     }
 
+    /**
+     * Buduje pełne wyjaśnienie oceny: pot odds, equity, opis przeciwnika, outy i komentarz do decyzji.
+     * @param sc scenariusz
+     * @param d decyzja gracza
+     * @param ocena ocena decyzji
+     * @param wybranePrzebicie analiza przebicia gracza lub null
+     * @param evWybrane EV decyzji gracza
+     * @return lista akapitów wskazówki
+     */
     public static List<String> zbuduj(Scenariusz sc, Decyzja d, Ocena ocena, WariantPrzebicia wybranePrzebicie,
                                      double evWybrane) {
         Analiza a = sc.getAnaliza();
@@ -111,6 +120,7 @@ public final class GeneratorWskazowek {
         return "Przebicie jest na plus, ale " + najlepsze + " daje więcej.";
     }
 
+    /** Formatuje ułamek jako procent bez miejsc po przecinku (0.253 → „25%”). */
     static String proc0(double v) {
         return Math.round(v * 100) + "%";
     }
@@ -197,14 +207,17 @@ public final class GeneratorWskazowek {
         return sb.toString();
     }
 
+    /** Formatuje ułamek jako procent z jednym miejscem po przecinku (0.253 → „25.3%”). */
     static String proc(double v) {
         return String.format(Locale.US, "%.1f%%", v * 100);
     }
 
+    /** Formatuje liczbę z jednym miejscem po przecinku. */
     static String licz(double v) {
         return String.format(Locale.US, "%.1f", v);
     }
 
+    /** Formatuje EV ze znakiem (+12.5 / -3.0). */
     static String ev(double v) {
         return String.format(Locale.US, "%+.1f", v);
     }

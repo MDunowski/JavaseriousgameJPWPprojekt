@@ -22,14 +22,17 @@ public enum Kolor {
         this.barwa = barwa;
     }
 
+    /** Zwraca symbol koloru, np. ♠. */
     public String getSymbol() {
         return symbol;
     }
 
+    /** Zwraca jednoliterowy skrót koloru. */
     public String getSkrot() {
         return skrot;
     }
 
+    /** Zwraca kolor, którym rysowany jest symbol. */
     public Color getBarwa() {
         return barwa;
     }

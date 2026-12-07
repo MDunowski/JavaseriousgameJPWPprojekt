@@ -19,6 +19,15 @@ public final class RysowanieKart {
     private RysowanieKart() {
     }
 
+    /**
+     * Rysuje awers karty (ranga i kolor w talii czterokolorowej).
+     * @param g2 kontekst graficzny
+     * @param karta karta do narysowania
+     * @param x lewa krawędź
+     * @param y górna krawędź
+     * @param w szerokość
+     * @param h wysokość
+     */
     public static void rysujKarte(Graphics2D g2, Karta karta, int x, int y, int w, int h) {
         int arc = Math.max(6, w / 6);
         g2.setColor(new Color(0, 0, 0, 90));
@@ -44,6 +53,14 @@ public final class RysowanieKart {
         g2.drawString(kolor, x + (w - fs.stringWidth(kolor)) / 2, y + h - fs.getDescent() - h / 14);
     }
 
+    /**
+     * Rysuje rewers (koszulkę) karty.
+     * @param g2 kontekst graficzny
+     * @param x lewa krawędź
+     * @param y górna krawędź
+     * @param w szerokość
+     * @param h wysokość
+     */
     public static void rysujRewers(Graphics2D g2, int x, int y, int w, int h) {
         int arc = Math.max(6, w / 6);
         g2.setColor(new Color(0, 0, 0, 90));

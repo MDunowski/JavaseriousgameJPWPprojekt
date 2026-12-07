@@ -12,6 +12,7 @@ public class Zakres {
     private final double[] sila;
     private final int rozmiar;
 
+    /** Tworzy zakres z tablic kombinacji, wag i sił. */
     public Zakres(int[] karta1, int[] karta2, double[] waga, double[] sila, int rozmiar) {
         this.karta1 = karta1;
         this.karta2 = karta2;
@@ -20,26 +21,32 @@ public class Zakres {
         this.rozmiar = rozmiar;
     }
 
+    /** Zwraca liczbę kombinacji w zakresie. */
     public int rozmiar() {
         return rozmiar;
     }
 
+    /** Zwraca pierwszą kartę kombinacji o podanym indeksie. */
     public int karta1(int i) {
         return karta1[i];
     }
 
+    /** Zwraca drugą kartę kombinacji o podanym indeksie. */
     public int karta2(int i) {
         return karta2[i];
     }
 
+    /** Zwraca wagę (prawdopodobieństwo względne) kombinacji. */
     public double waga(int i) {
         return waga[i];
     }
 
+    /** Zwraca siłę kombinacji na stole (0–1). */
     public double sila(int i) {
         return sila[i];
     }
 
+    /** Zwraca sumę wag wszystkich kombinacji. */
     public double sumaWag() {
         double suma = 0;
         for (int i = 0; i < rozmiar; i++) {

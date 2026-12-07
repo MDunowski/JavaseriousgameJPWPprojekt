@@ -51,6 +51,7 @@ public class NakladkaOceny extends JPanel {
     private final PrzyciskPokerowy wiecej = new PrzyciskPokerowy("SZCZEGÓŁY ▾", Motyw.PANEL_JASNY, 12, 130, 38);
     private Color akcent = Motyw.DOBRY;
 
+    /** Tworzy nakładkę oceny z werdyktem, paskiem equity, tabelą EV, wyjaśnieniem i przyciskami. */
     public NakladkaOceny() {
         super(new BorderLayout(0, 8));
         setOpaque(false);
@@ -120,18 +121,28 @@ public class NakladkaOceny extends JPanel {
         tresc.add(Box.createVerticalStrut(odstepPo));
     }
 
+    /**
+     * Rejestruje akcję przycisku DALEJ.
+     * @param l słuchacz zdarzenia
+     */
     public void poKliknieciuDalej(ActionListener l) {
         dalej.addActionListener(l);
     }
 
+    /**
+     * Rejestruje akcję przycisku ZAKOŃCZ SESJĘ.
+     * @param l słuchacz zdarzenia
+     */
     public void poKliknieciuPodsumowania(ActionListener l) {
         podsumowanie.addActionListener(l);
     }
 
+    /** Zwraca przycisk DALEJ (np. do ustawienia fokusu). */
     public PrzyciskPokerowy getPrzyciskDalej() {
         return dalej;
     }
 
+    /** Sprawdza, czy szczegóły są rozwinięte. */
     public boolean czyRozwiniete() {
         return przewijanieSzczegolow.isVisible();
     }
@@ -166,6 +177,10 @@ public class NakladkaOceny extends JPanel {
         });
     }
 
+    /**
+     * Wypełnia nakładkę danymi ocenionej decyzji i ją pokazuje.
+     * @param r wynik decyzji
+     */
     public void pokaz(WynikDecyzji r) {
         Scenariusz sc = r.getScenariusz();
         Analiza a = sc.getAnaliza();
@@ -192,6 +207,7 @@ public class NakladkaOceny extends JPanel {
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());
@@ -288,6 +304,11 @@ public class NakladkaOceny extends JPanel {
                 Math.min(255, c.getBlue() + 60));
     }
 
+    /**
+     * Zamienia kolor na zapis szesnastkowy HTML (#RRGGBB).
+     * @param c kolor
+     * @return zapis szesnastkowy
+     */
     static String hex(Color c) {
         return String.format("#%02X%02X%02X", c.getRed(), c.getGreen(), c.getBlue());
     }

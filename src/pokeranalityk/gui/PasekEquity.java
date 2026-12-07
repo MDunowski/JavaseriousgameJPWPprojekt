@@ -21,6 +21,7 @@ public class PasekEquity extends JComponent {
     private double equity;
     private double potrzebne;
 
+    /** Tworzy pasek porównania equity. */
     public PasekEquity() {
         setOpaque(false);
         setPreferredSize(new Dimension(400, 46));
@@ -28,12 +29,18 @@ public class PasekEquity extends JComponent {
         setAlignmentX(LEFT_ALIGNMENT);
     }
 
+    /**
+     * Ustawia wartości do narysowania.
+     * @param equity equity gracza (0–1)
+     * @param potrzebne equity wymagane przez pot odds (0–1)
+     */
     public void ustawWartosci(double equity, double potrzebne) {
         this.equity = equity;
         this.potrzebne = potrzebne;
         repaint();
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Motyw.wygladz(g.create());

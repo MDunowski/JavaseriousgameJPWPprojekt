@@ -9,6 +9,7 @@ public class WariantPrzebicia {
     private final double equityPoSprawdzeniu;
     private final double ev;
 
+    /** Tworzy wynik analizy jednego wariantu przebicia. */
     public WariantPrzebicia(String etykieta, int przebicieDo, double szansaFolda, double equityPoSprawdzeniu,
                        double ev) {
         this.etykieta = etykieta;
@@ -18,10 +19,12 @@ public class WariantPrzebicia {
         this.ev = ev;
     }
 
+    /** Zwraca etykietę do wyświetlenia. */
     public String getEtykieta() {
         return etykieta;
     }
 
+    /** Zwraca kwotę, do której gracz przebija. */
     public int getPrzebicieDo() {
         return przebicieDo;
     }
@@ -36,6 +39,7 @@ public class WariantPrzebicia {
         return equityPoSprawdzeniu;
     }
 
+    /** Zwraca wartość oczekiwaną (EV) tego wariantu. */
     public double getEv() {
         return ev;
     }

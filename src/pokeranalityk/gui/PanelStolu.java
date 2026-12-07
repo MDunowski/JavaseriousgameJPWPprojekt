@@ -38,12 +38,14 @@ public class PanelStolu extends JPanel {
     private String tekstEquityGracza = "?";
     private String komunikat = "";
 
+    /** Tworzy pusty panel stołu. */
     public PanelStolu() {
         setLayout(null);
         setBackground(Motyw.TLO);
         setOpaque(true);
     }
 
+    /** Ustawia rozdanie do narysowania i tekst equity gracza. */
     public void setScenariusz(Scenariusz scenariusz, String tekstEquityGracza) {
         this.scenariusz = scenariusz;
         this.tekstEquityGracza = tekstEquityGracza;
@@ -51,11 +53,13 @@ public class PanelStolu extends JPanel {
         repaint();
     }
 
+    /** Ustawia, czy karty przeciwnika mają być odkryte. */
     public void setOdkryjPrzeciwnika(boolean odkryj) {
         this.odkryjPrzeciwnika = odkryj;
         repaint();
     }
 
+    /** Ustawia tekst equity wyświetlany obok gracza. */
     public void setTekstEquityGracza(String tekst) {
         this.tekstEquityGracza = tekst;
         repaint();
@@ -96,6 +100,7 @@ public class PanelStolu extends JPanel {
         }
     }
 
+    /** Rysuje komponent (Java2D). */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -336,6 +341,13 @@ public class PanelStolu extends JPanel {
         g2.drawString(wartosc, x + w - fm.stringWidth(wartosc), y);
     }
 
+    /**
+     * Rysuje tekst wyśrodkowany względem podanego punktu.
+     * @param g2 kontekst graficzny
+     * @param s tekst
+     * @param x środek w poziomie
+     * @param y środek w pionie
+     */
     static void rysujNaSrodku(Graphics2D g2, String s, int x, int y) {
         FontMetrics fm = g2.getFontMetrics();
         g2.drawString(s, x - fm.stringWidth(s) / 2, y - fm.getHeight() / 2 + fm.getAscent());
