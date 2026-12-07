@@ -3,7 +3,7 @@ package pokeranalityk;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-import pokeranalityk.ui.MainFrame;
+import pokeranalityk.gui.OknoGlowne;
 
 /** Punkt wejścia aplikacji Pokerowy Analityk. */
 public final class Main {
@@ -16,10 +16,10 @@ public final class Main {
             public void run() {
                 try {
                     UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-                } catch (Exception ignored) {
+                } catch (Exception pominiety) {
                     // zostaje domyślny wygląd
                 }
-                new MainFrame().setVisible(true);
+                new OknoGlowne().setVisible(true);
             }
         });
     }

@@ -35,12 +35,12 @@ czy średni czas poprawnych decyzji spada – to miara postępu.
 
 ## Model matematyczny
 
-* **Zakres przeciwnika** (`RangeModel`): preflop – top PFR% rąk według rankingu Chena;
+* **Zakres przeciwnika** (`ModelZakresu`): preflop – top PFR% rąk według rankingu Chena;
   postflop – ręce z top VPIP%, ważone prawdopodobieństwem betu zależnym od siły ręki na stole
   (percentyl Hand Strength + premia za projekty) i agresji (AF) – im wyższy AF, tym więcej blefów.
-* **Equity** (`EquityCalculator`): Monte Carlo – losowanie ręki przeciwnika z ważonego zakresu
+* **Equity** (`KalkulatorEquity`): Monte Carlo – losowanie ręki przeciwnika z ważonego zakresu
   i brakujących kart wspólnych.
-* **EV** (`EvAnalyzer`):
+* **EV** (`AnalizatorEV`):
   * `EV(fold) = 0`
   * `EV(call) = equity × (pula + 2·bet) − bet`
   * `EV(raise) = P(fold) × (pula + bet) + (1 − P(fold)) × (equity_vs_call × (pula + 2·raise) − raise)`
@@ -53,11 +53,11 @@ czy średni czas poprawnych decyzji spada – to miara postępu.
 src/pokeranalityk/
 ├── Main.java                 punkt wejścia
 ├── model/                    karty, ulice, poziomy, przeciwnicy i ich typy, decyzje
-├── logic/                    ocena układów, zakresy, equity, EV, generator scenariuszy,
+├── logika/                   ocena układów, zakresy, equity, EV, generator scenariuszy,
 │                             ocena decyzji i wskazówki, statystyki sesji
-├── audio/                    muzyka i efekty dźwiękowe
-├── io/                       zapis postępów (properties)
-└── ui/                       Swing: menu, stół, panele boczne, pasek dolny, okna dialogowe
+├── dzwiek/                   muzyka i efekty dźwiękowe
+├── zapis/                    zapis postępów (properties)
+└── gui/                      Swing: menu, stół, panele boczne, pasek dolny, okna dialogowe
 ```
 
 ## Wymagania i uruchomienie
