@@ -86,7 +86,8 @@ public class AudioClip {
         try {
             AudioInputStream in = openStream();
             if (in == null) {
-                System.err.println("Brak pliku " + FOLDER + "/" + fileName + " – ten dźwięk nie będzie grał.");
+                System.err.println("Brak pliku " + FOLDER + "/" + fileName + " – ten dźwięk nie będzie grał. "
+                        + describeSearch());
                 return null;
             }
             // Clip obsługuje pewnie tylko 16-bitowe PCM, więc w razie potrzeby konwertujemy
@@ -111,20 +112,73 @@ public class AudioClip {
     }
 
     private AudioInputStream openStream() throws Exception {
-        String path = FOLDER + "/" + fileName;
-        File f = new File(path);
-        if (!f.isFile()) {
-            File jarDir = jarDirectory();
-            f = jarDir == null ? null : new File(jarDir, path);
-        }
-        if (f != null && f.isFile()) {
+        File f = findFile(fileName);
+        if (f != null) {
             return AudioSystem.getAudioInputStream(f);
         }
-        InputStream res = AudioClip.class.getResourceAsStream("/" + path);
+        InputStream res = AudioClip.class.getResourceAsStream("/" + FOLDER + "/" + fileName);
         if (res != null) {
             return AudioSystem.getAudioInputStream(new BufferedInputStream(res));
         }
         return null;
+    }
+
+    /**
+     * Szuka folderu "muzyka" w katalogu roboczym oraz w katalogach nad
+     * miejscem, z którego uruchomiono program (np. out/production w IntelliJ
+     * albo folder z plikiem JAR). Nazwa pliku bez rozróżniania wielkości liter,
+     * akceptowane też "menu.wav.wav" (gdy Windows ukrywa rozszerzenia).
+     */
+    static File findFile(String name) {
+        java.util.List<File> dirs = musicFolders();
+        for (int i = 0; i < dirs.size(); i++) {
+            File[] files = dirs.get(i).listFiles();
+            if (files == null) {
+                continue;
+            }
+            for (int k = 0; k < files.length; k++) {
+                String n = files[k].getName().toLowerCase(java.util.Locale.ROOT);
+                if (files[k].isFile() && (n.equals(name) || n.equals(name + ".wav"))) {
+                    return files[k];
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Istniejące foldery "muzyka", w których szukamy plików. */
+    static java.util.List<File> musicFolders() {
+        java.util.List<File> out = new java.util.ArrayList<File>();
+        addCandidates(out, new File(System.getProperty("user.dir")));
+        addCandidates(out, jarDirectory());
+        return out;
+    }
+
+    private static void addCandidates(java.util.List<File> out, File start) {
+        File dir = start == null ? null : start.getAbsoluteFile();
+        for (int depth = 0; dir != null && depth < 5; depth++) {
+            File m = new File(dir, FOLDER);
+            if (m.isDirectory() && !out.contains(m)) {
+                out.add(m);
+            }
+            dir = dir.getParentFile();
+        }
+    }
+
+    /** Opis do konsoli: gdzie szukano i co tam jest – pomaga znaleźć zły plik. */
+    private String describeSearch() {
+        java.util.List<File> dirs = musicFolders();
+        if (dirs.isEmpty()) {
+            return "Nie znaleziono folderu \"" + FOLDER + "\" (szukano od: "
+                    + new File(System.getProperty("user.dir")).getAbsolutePath() + ").";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < dirs.size(); i++) {
+            sb.append("Folder: ").append(dirs.get(i).getAbsolutePath()).append(", pliki: ");
+            String[] names = dirs.get(i).list();
+            sb.append(names == null ? "[]" : java.util.Arrays.toString(names));
+        }
+        return sb.toString();
     }
 
     private static File jarDirectory() {
