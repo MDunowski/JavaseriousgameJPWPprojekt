@@ -18,8 +18,9 @@ Autor: Michał Dunowski, s203152, EiT 2A.
 3. **Analiza** – w limicie czasu oceniasz swoje equity względem zakresu przeciwnika i pot odds.
 4. **Decyzja** – CALL, FOLD albo RAISE (2x / 2.5x / 3x / 4x lub własna kwota).
 5. **Ocena** – gra liczy EV każdej opcji, ocenia Twój ruch (optymalny / dopuszczalny / błąd),
-   pokazuje wskazówkę edukacyjną i zapisuje wynik.
-6. **Dalej** – kolejne rozdanie albo podsumowanie sesji (z eksportem do pliku).
+   pokazuje pasek „Twoje equity vs potrzebne equity” i krótkie wyjaśnienie
+   (pełna analiza pod przyciskiem *Szczegóły*), a następnie zapisuje wynik.
+6. **Dalej** – kolejne rozdanie albo podsumowanie sesji.
 
 ### Poziomy trudności
 
@@ -54,7 +55,8 @@ src/pokeranalityk/
 ├── model/                    karty, ulice, poziomy, przeciwnicy i ich typy, decyzje
 ├── logic/                    ocena układów, zakresy, equity, EV, generator scenariuszy,
 │                             ocena decyzji i wskazówki, statystyki sesji
-├── io/                       zapis postępów (properties) i eksport statystyk (txt)
+├── audio/                    muzyka i efekty dźwiękowe
+├── io/                       zapis postępów (properties)
 └── ui/                       Swing: menu, stół, panele boczne, pasek dolny, okna dialogowe
 ```
 

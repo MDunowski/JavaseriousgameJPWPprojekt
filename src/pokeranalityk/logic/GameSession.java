@@ -95,7 +95,8 @@ public class GameSession {
         }
 
         List<String> hints = HintBuilder.build(sc, d, grade, chosenRaise, evChosen);
-        DecisionResult result = new DecisionResult(sc, d, grade, evChosen, best, points, hints);
+        String summary = HintBuilder.buildShort(sc, d, grade, chosenRaise, evChosen);
+        DecisionResult result = new DecisionResult(sc, d, grade, evChosen, best, points, hints, summary);
         stats.add(result);
         return result;
     }

@@ -77,20 +77,20 @@ public final class RangeModel {
     }
 
     /**
-     * Minimalna siła ręki, z którą przeciwnik sprawdza (lub przebija) nasz raise.
+     * Jaką część swojego zakresu przeciwnik broni (sprawdza) przed naszym
+     * przebiciem. Pasywni i luźni gracze bronią się częściej (rzadko pasują),
+     * agresywni mają w zakładach więcej blefów, więc częściej rezygnują.
      *
      * @param multiplier wielkość przebicia jako wielokrotność jego zakładu
      */
-    public static double continueThreshold(Opponent v, Street street, double multiplier) {
-        double looseness = (v.getVpip() - 25) / 100.0;
+    public static double defendFraction(Opponent v, Street street, double multiplier) {
         if (street == Street.PREFLOP) {
-            return clamp(0.60 + 0.05 * (multiplier - 2.5) - looseness, 0.15, 0.92);
+            // obrona przed 3-betem: luźniejsi gracze bronią szerzej
+            double d = 0.40 + (v.getVpip() - 25) / 100.0 - 0.05 * (multiplier - 2.5);
+            return clamp(d, 0.15, 0.85);
         }
-        double t = 0.66 + 0.04 * (multiplier - 2.0) - looseness * 0.8;
-        if (v.getAf() > 4.5) {
-            t -= 0.05;
-        }
-        return clamp(t, 0.22, 0.88);
+        double d = 1.0 - 0.09 * v.getAf() + (v.getVpip() - 25) / 200.0 - 0.04 * (multiplier - 2.0);
+        return clamp(d, 0.30, 0.92);
     }
 
     /**

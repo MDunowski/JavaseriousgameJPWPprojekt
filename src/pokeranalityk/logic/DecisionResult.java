@@ -14,9 +14,10 @@ public class DecisionResult {
     private final double evBest;
     private final int points;
     private final List<String> hints;
+    private final String summary;
 
     public DecisionResult(Scenario scenario, Decision decision, Grade grade, double evChosen,
-                          double evBest, int points, List<String> hints) {
+                          double evBest, int points, List<String> hints, String summary) {
         this.scenario = scenario;
         this.decision = decision;
         this.grade = grade;
@@ -24,6 +25,12 @@ public class DecisionResult {
         this.evBest = evBest;
         this.points = points;
         this.hints = hints;
+        this.summary = summary;
+    }
+
+    /** Krótkie, jednozdaniowe wyjaśnienie oceny. */
+    public String getSummary() {
+        return summary;
     }
 
     public Scenario getScenario() {

@@ -79,6 +79,34 @@ public class Range {
         return total <= 0 ? 0 : below / total;
     }
 
+    /**
+     * Próg siły, powyżej którego leży podany odsetek wagi zakresu – np. 0.7
+     * oznacza najsilniejsze 70% rąk, którymi przeciwnik broni się przed przebiciem.
+     */
+    public double strengthForTopFraction(double fraction) {
+        Integer[] idx = new Integer[size];
+        for (int i = 0; i < size; i++) {
+            idx[i] = Integer.valueOf(i);
+        }
+        java.util.Arrays.sort(idx, new java.util.Comparator<Integer>() {
+            public int compare(Integer a, Integer b) {
+                double sa = strength[a.intValue()];
+                double sb = strength[b.intValue()];
+                return sa > sb ? -1 : (sa < sb ? 1 : 0);
+            }
+        });
+        double total = totalWeight();
+        double acc = 0;
+        for (int k = 0; k < size; k++) {
+            int i = idx[k].intValue();
+            acc += weight[i];
+            if (acc >= fraction * total) {
+                return strength[i];
+            }
+        }
+        return 0;
+    }
+
     /** Losuje indeks kombinacji proporcjonalnie do wag; zwraca -1 gdy zakres pusty. */
     public int sample(java.util.Random rnd, double total) {
         double x = rnd.nextDouble() * total;

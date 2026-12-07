@@ -2,17 +2,24 @@ package pokeranalityk.ui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JEditorPane;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
 
 import pokeranalityk.logic.Analysis;
 import pokeranalityk.logic.DecisionResult;
@@ -21,37 +28,96 @@ import pokeranalityk.logic.Scenario;
 import pokeranalityk.model.Action;
 import pokeranalityk.model.Card;
 
-/** Nakładka na stół z oceną decyzji, tabelą EV i wskazówką edukacyjną. */
+/**
+ * Nakładka z oceną decyzji. Domyślnie pokazuje tylko to, co najważniejsze:
+ * werdykt, pasek equity vs pot odds, EV opcji i jedno zdanie wyjaśnienia.
+ * Pełna analiza jest dostępna pod przyciskiem "Szczegóły".
+ */
 public class FeedbackOverlay extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    private final JEditorPane text = new JEditorPane();
-    private final PokerButton next = new PokerButton("DALEJ  ▶", Theme.ACCENT, 15, 170, 38);
-    private final PokerButton summary = new PokerButton("PODSUMOWANIE", Theme.PANEL_LIGHT, 13, 150, 38);
+    private final JLabel verdict = new JLabel();
+    private final JLabel points = new JLabel();
+    private final JLabel moves = new JLabel();
+    private final EquityBar bar = new EquityBar();
+    private final JLabel evRow = new JLabel();
+    private final JLabel why = new JLabel();
+    private final JLabel villainCards = new JLabel();
+    private final JEditorPane details = new JEditorPane();
+    private final JScrollPane detailsScroll;
+    private final PokerButton next = new PokerButton("DALEJ  ▶", Theme.ACCENT, 15, 160, 38);
+    private final PokerButton summary = new PokerButton("ZAKOŃCZ SESJĘ", Theme.PANEL_LIGHT, 12, 140, 38);
+    private final PokerButton more = new PokerButton("SZCZEGÓŁY ▾", Theme.PANEL_LIGHT, 12, 130, 38);
     private Color accent = Theme.GOOD;
 
     public FeedbackOverlay() {
-        super(new BorderLayout());
+        super(new BorderLayout(0, 8));
         setOpaque(false);
-        setBorder(BorderFactory.createEmptyBorder(14, 18, 12, 18));
+        setBorder(BorderFactory.createEmptyBorder(16, 22, 14, 22));
 
-        text.setContentType("text/html");
-        text.setEditable(false);
-        text.setOpaque(false);
-        text.setFocusable(false);
-        text.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
-        JScrollPane scroll = new JScrollPane(text);
-        scroll.setOpaque(false);
-        scroll.getViewport().setOpaque(false);
-        scroll.setBorder(BorderFactory.createEmptyBorder());
-        add(scroll, BorderLayout.CENTER);
+        // nagłówek: werdykt + punkty
+        JPanel header = new JPanel(new BorderLayout());
+        header.setOpaque(false);
+        verdict.setFont(Theme.font(Font.BOLD, 24));
+        points.setFont(Theme.font(Font.BOLD, 20));
+        points.setForeground(Theme.GOLD);
+        header.add(verdict, BorderLayout.WEST);
+        header.add(points, BorderLayout.EAST);
+        add(header, BorderLayout.NORTH);
 
-        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        JPanel body = new JPanel();
+        body.setOpaque(false);
+        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
+        moves.setFont(Theme.font(Font.PLAIN, 14));
+        moves.setForeground(Theme.TEXT);
+        why.setFont(Theme.font(Font.PLAIN, 14));
+        why.setForeground(Theme.TEXT);
+        villainCards.setFont(Theme.font(Font.PLAIN, 12));
+        villainCards.setForeground(Theme.TEXT_DIM);
+        addRow(body, moves, 12);
+        addRow(body, bar, 12);
+        addRow(body, evRow, 12);
+        addRow(body, why, 8);
+        addRow(body, villainCards, 8);
+
+        details.setContentType("text/html");
+        details.setEditable(false);
+        details.setOpaque(false);
+        details.setFocusable(false);
+        detailsScroll = new JScrollPane(details);
+        detailsScroll.setOpaque(false);
+        detailsScroll.getViewport().setOpaque(false);
+        detailsScroll.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.BORDER));
+        detailsScroll.setAlignmentX(Component.LEFT_ALIGNMENT);
+        detailsScroll.setVisible(false);
+        body.add(detailsScroll);
+        add(body, BorderLayout.CENTER);
+
+        JPanel buttons = new JPanel(new BorderLayout());
         buttons.setOpaque(false);
-        buttons.add(summary);
-        buttons.add(next);
+        JPanel leftButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        leftButtons.setOpaque(false);
+        leftButtons.add(more);
+        JPanel rightButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        rightButtons.setOpaque(false);
+        rightButtons.add(summary);
+        rightButtons.add(next);
+        buttons.add(leftButtons, BorderLayout.WEST);
+        buttons.add(rightButtons, BorderLayout.EAST);
         add(buttons, BorderLayout.SOUTH);
+
+        more.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                setDetailsVisible(!detailsScroll.isVisible());
+            }
+        });
+    }
+
+    private static void addRow(JPanel body, javax.swing.JComponent c, int gapAfter) {
+        c.setAlignmentX(Component.LEFT_ALIGNMENT);
+        body.add(c);
+        body.add(Box.createVerticalStrut(gapAfter));
     }
 
     public void onNext(ActionListener l) {
@@ -66,10 +132,62 @@ public class FeedbackOverlay extends JPanel {
         return next;
     }
 
+    public boolean isExpanded() {
+        return detailsScroll.isVisible();
+    }
+
+    /** Wysokość nakładki bez szczegółów – tyle, ile potrzebuje treść. */
+    public int compactHeight(int width) {
+        boolean was = detailsScroll.isVisible();
+        detailsScroll.setVisible(false);
+        int h = getPreferredSize().height;
+        detailsScroll.setVisible(was);
+        return h;
+    }
+
+    private void setDetailsVisible(boolean visible) {
+        detailsScroll.setVisible(visible);
+        more.setText(visible ? "UKRYJ \u25B4" : "SZCZEGÓŁY \u25BE");
+        if (getParent() != null) {
+            getParent().doLayout();
+            getParent().repaint();
+        }
+        revalidate();
+        repaint();
+        scrollDetailsToTop();
+    }
+
+    private void scrollDetailsToTop() {
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                details.setCaretPosition(0);
+                detailsScroll.getVerticalScrollBar().setValue(0);
+            }
+        });
+    }
+
     public void show(DecisionResult r) {
+        Scenario sc = r.getScenario();
+        Analysis a = sc.getAnalysis();
         accent = HistoryList.color(r.getGrade());
-        text.setText(buildHtml(r));
-        text.setCaretPosition(0);
+
+        verdict.setText(r.getGrade().getSymbol() + "  " + r.getGrade().getLabel());
+        verdict.setForeground(accent);
+        points.setText("+" + r.getPoints() + " pkt");
+
+        moves.setText("<html>Twój ruch: <b>" + r.getDecision().describe() + "</b>"
+                + " &nbsp;&nbsp;·&nbsp;&nbsp; Najlepszy: <b><font color='#46C86E'>" + a.getBestActionLabel()
+                + "</font></b></html>");
+        bar.setValues(a.getEquityVsRange(), a.getRequiredEquity());
+        evRow.setText(evRowHtml(r));
+        int width = Math.max(300, getWidth() - 72);
+        why.setText("<html><div style='width:" + width + "px'><b>Dlaczego?</b> " + escape(r.getSummary())
+                + "</div></html>");
+        villainCards.setText("<html>" + sc.getVillain().getName() + " miał: " + cards(sc.getVillainCards())
+                + " &nbsp;·&nbsp; Twoja ręka: " + escape(a.getHeroHandName()) + "</html>");
+        details.setText(detailsHtml(r));
+
+        setDetailsVisible(false);
         setVisible(true);
         repaint();
     }
@@ -77,7 +195,7 @@ public class FeedbackOverlay extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = Theme.smooth(g.create());
-        g2.setColor(new Color(12, 14, 18, 240));
+        g2.setColor(new Color(12, 14, 18, 242));
         g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 18, 18);
         g2.setColor(accent);
         g2.setStroke(new java.awt.BasicStroke(2f));
@@ -85,92 +203,79 @@ public class FeedbackOverlay extends JPanel {
         g2.dispose();
     }
 
-    private String buildHtml(DecisionResult r) {
-        Scenario sc = r.getScenario();
-        Analysis a = sc.getAnalysis();
-        String color = hex(HistoryList.color(r.getGrade()));
-        StringBuilder sb = new StringBuilder();
-        sb.append("<html><body style='font-family:SansSerif; color:#E6E8EC; font-size:11px; margin:0'>");
-        sb.append("<table width='100%' cellspacing='0' cellpadding='0'><tr><td>");
-        sb.append("<span style='font-size:17px; color:").append(color).append("'><b>")
-                .append(r.getGrade().getSymbol()).append(" ").append(r.getGrade().getLabel()).append("</b></span>");
-        sb.append("</td><td align='right'><span style='font-size:15px; color:#F0C450'><b>+")
-                .append(r.getPoints()).append(" pkt</b></span></td></tr></table>");
-
-        sb.append("<div style='margin-top:4px'>Rozdanie #").append(sc.getHandNumber()).append(" · ")
-                .append(sc.getStreet().getLabel()).append(" · Twoje karty: <b>")
-                .append(cards(sc.getHeroCards())).append("</b>");
-        if (sc.getBoard().length > 0) {
-            sb.append(" · Stół: <b>").append(cards(sc.getBoard())).append("</b>");
+    /** Tabelka EV: FOLD, CALL, najlepszy RAISE i (jeśli inny) wybrany RAISE. */
+    private static String evRowHtml(DecisionResult r) {
+        Analysis a = r.getScenario().getAnalysis();
+        double best = a.getBestEv();
+        StringBuilder sb = new StringBuilder("<html><table cellspacing='4' cellpadding='0'><tr>");
+        evCell(sb, "FOLD", 0.0, isChosen(r, Action.FOLD, 0), best);
+        evCell(sb, "CALL", a.getEvCall(), isChosen(r, Action.CALL, 0), best);
+        RaiseOption bestRaise = a.getBestRaise();
+        if (bestRaise != null) {
+            evCell(sb, "RAISE " + bestRaise.getLabel(), bestRaise.getEv(),
+                    isChosen(r, Action.RAISE, bestRaise.getRaiseTo()), best);
         }
-        sb.append(" · ").append(sc.getVillain().getName()).append(" miał: <b>")
-                .append(cards(sc.getVillainCards())).append("</b></div>");
-
-        sb.append(String.format(Locale.US,
-                "<div style='margin-top:3px'>Twój ruch: <b>%s</b> (EV %+.1f, czas %.1f s) &nbsp;·&nbsp; "
-                + "Najlepszy: <b style='color:#46C86E'>%s</b> (EV %+.1f)</div>",
-                r.getDecision().describe(), r.getEvChosen(), r.getDecision().getSecondsUsed(),
-                a.getBestActionLabel(), a.getBestEv()));
-
-        // tabela EV
-        sb.append("<table cellspacing='2' cellpadding='3' style='margin-top:6px'><tr>");
-        evCell(sb, "FOLD", 0.0, r, null, a.getBestEv());
-        evCell(sb, "CALL", a.getEvCall(), r, null, a.getBestEv());
-        List<RaiseOption> raises = a.getRaiseOptions();
-        for (int i = 0; i < raises.size(); i++) {
-            RaiseOption o = raises.get(i);
-            evCell(sb, "RAISE " + o.getLabel() + "<br>(" + o.getRaiseTo() + ")", o.getEv(), r, o, a.getBestEv());
+        if (r.getDecision().getAction() == Action.RAISE && !r.getDecision().isTimedOut()
+                && (bestRaise == null || bestRaise.getRaiseTo() != r.getDecision().getRaiseTo())) {
+            evCell(sb, "TWÓJ RAISE", r.getEvChosen(), true, best);
         }
-        sb.append("</tr></table>");
-
-        sb.append("<ul style='margin-top:4px; margin-left:16px'>");
-        List<String> hints = r.getHints();
-        for (int i = 0; i < hints.size(); i++) {
-            sb.append("<li style='margin-bottom:3px'>").append(escape(hints.get(i))).append("</li>");
-        }
-        sb.append("</ul>");
-        sb.append("<div style='color:#969CA8; font-size:9px'>Model: EV liczone dla tej decyzji, bez dalszych "
-                + "zakładów na kolejnych ulicach. Wynik pojedynczego rozdania to wariancja – oceniamy decyzję, nie wynik.</div>");
-        sb.append("</body></html>");
+        sb.append("</tr></table></html>");
         return sb.toString();
     }
 
-    private static void evCell(StringBuilder sb, String label, double ev, DecisionResult r, RaiseOption o,
-                               double best) {
-        boolean chosen;
-        Action act = r.getDecision().getAction();
+    private static boolean isChosen(DecisionResult r, Action action, int raiseTo) {
         if (r.getDecision().isTimedOut()) {
-            chosen = label.equals("FOLD");
-        } else if (o != null) {
-            chosen = act == Action.RAISE && r.getDecision().getRaiseTo() == o.getRaiseTo();
-        } else {
-            chosen = label.equals(act.getLabel());
+            return action == Action.FOLD;
         }
+        if (r.getDecision().getAction() != action) {
+            return false;
+        }
+        return action != Action.RAISE || r.getDecision().getRaiseTo() == raiseTo;
+    }
+
+    private static void evCell(StringBuilder sb, String label, double ev, boolean chosen, double best) {
         boolean isBest = ev >= best - 0.05;
         String bg = isBest ? "#1E4A2E" : "#22262E";
         String border = chosen ? "#F0C450" : (isBest ? "#46C86E" : "#3A3F47");
         String evColor = ev > 0.05 ? "#46C86E" : (ev < -0.05 ? "#EB4646" : "#E6E8EC");
-        sb.append("<td align='center' style='background:").append(bg).append("; border:2px solid ")
-                .append(border).append("; padding:3px 6px'>");
-        sb.append("<span style='font-size:9px; color:#C0C4CC'>").append(label).append("</span><br>");
-        sb.append("<b style='color:").append(evColor).append("'>")
-                .append(String.format(Locale.US, "%+.1f", ev)).append("</b>");
-        if (o != null) {
-            sb.append("<br><span style='font-size:8px; color:#969CA8'>fold ")
-                    .append(Math.round(o.getFoldProbability() * 100)).append("%</span>");
-        }
+        sb.append("<td align='center' width='92' bgcolor='").append(bg).append("' style='border:2px solid ")
+                .append(border).append("; padding:4px'>");
+        sb.append("<font size='2' color='#C0C4CC'>").append(label).append(chosen ? " ★" : "")
+                .append("</font><br>");
+        sb.append("<font size='4' color='").append(evColor).append("'><b>")
+                .append(String.format(Locale.US, "%+.0f", ev)).append("</b></font>");
         sb.append("</td>");
+    }
+
+    private static String detailsHtml(DecisionResult r) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<html><body style='font-family:SansSerif; color:#E6E8EC; font-size:11px; margin:6px 0 0 0'>");
+        sb.append("<ul style='margin-left:16px'>");
+        List<String> hints = r.getHints();
+        for (int i = 0; i < hints.size(); i++) {
+            sb.append("<li style='margin-bottom:4px'>").append(escape(hints.get(i))).append("</li>");
+        }
+        sb.append("</ul>");
+        Analysis a = r.getScenario().getAnalysis();
+        List<RaiseOption> raises = a.getRaiseOptions();
+        sb.append("<div style='color:#969CA8'>Wszystkie przebicia: ");
+        for (int i = 0; i < raises.size(); i++) {
+            RaiseOption o = raises.get(i);
+            sb.append(i > 0 ? " · " : "").append(o.getLabel()).append(" (do ").append(o.getRaiseTo())
+                    .append("): EV ").append(String.format(Locale.US, "%+.0f", o.getEv())).append(", fold ")
+                    .append(Math.round(o.getFoldProbability() * 100)).append("%");
+        }
+        sb.append("</div></body></html>");
+        return sb.toString();
     }
 
     private static String cards(int[] cards) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < cards.length; i++) {
             Card c = Card.of(cards[i]);
-            if (i > 0) {
-                sb.append(' ');
-            }
-            sb.append("<span style='color:").append(hex(lighten(c.getSuit().getColor()))).append("'>")
-                    .append(Card.rankChar(c.getRank())).append(c.getSuit().getSymbol()).append("</span>");
+            sb.append(i > 0 ? " " : "").append("<b><font color='").append(hex(lighten(c.getSuit().getColor())))
+                    .append("'>").append(Card.rankChar(c.getRank())).append(c.getSuit().getSymbol())
+                    .append("</font></b>");
         }
         return sb.toString();
     }

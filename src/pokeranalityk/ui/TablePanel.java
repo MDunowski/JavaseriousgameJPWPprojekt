@@ -199,6 +199,9 @@ public class TablePanel extends JPanel {
         paintSeatBox(g2, c, o.getName(), folded ? "PAS" : String.valueOf(o.getStack()), folded,
                 villain ? Theme.ACCENT : null);
 
+        if (folded) {
+            return; // spasowani gracze bez HUD-u – mniej szumu na stole
+        }
         // HUD ze statystykami
         int hy = c.y + SEAT_H / 2 + 2;
         int hw = 118;

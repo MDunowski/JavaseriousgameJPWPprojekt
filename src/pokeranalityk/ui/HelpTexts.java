@@ -15,40 +15,31 @@ public final class HelpTexts {
     }
 
     public static void showHowToPlay(Component parent) {
-        InfoDialog.show(parent, "Jak grać?", howToPlayHtml(), new String[] {"Rozumiem"}, 640, 600);
+        InfoDialog.show(parent, "Jak grać?", howToPlayHtml(), new String[] {"Rozumiem"}, 600, 600);
     }
 
     static String howToPlayHtml() {
-        return "<h2 style='color:#F0C450'>Pokerowy Analityk – poligon Texas Hold'em</h2>"
-                + "<p>W każdym rozdaniu przeciwnik stawia zakład, a Ty masz ograniczony czas na decyzję "
-                + "<b>CALL</b>, <b>FOLD</b> albo <b>RAISE</b>. Gra ocenia decyzję według wartości oczekiwanej "
-                + "(<b>EV</b>) i od razu wyjaśnia, co było najlepsze i dlaczego.</p>"
-                + "<h3 style='color:#F0C450'>1. Pot odds – ile equity potrzebujesz</h3>"
-                + "<p><b>Wymagane equity = bet / (pula + 2 × bet)</b>, gdzie <i>pula</i> to pula przed zakładem "
-                + "przeciwnika. Przykład: pula 100, bet 50 → 50 / 200 = <b>25%</b>.</p>"
-                + "<h3 style='color:#F0C450'>2. Equity – jak często wygrywasz</h3>"
-                + "<p>Equity to szansa, że Twoja ręka wygra z <b>zakresem</b> rąk przeciwnika "
-                + "(nie z jedną konkretną ręką). Na poziomie Łatwym gra pokazuje equity, na wyższych "
-                + "musisz je oszacować sam. Przy projektach pomaga <b>reguła 2 i 4</b>: outy × 2 ≈ % na "
-                + "jednej karcie, outy × 4 ≈ % na dwóch kartach.</p>"
-                + "<h3 style='color:#F0C450'>3. EV – wartość oczekiwana</h3>"
-                + "<p>EV(call) = equity × (pula + 2 × bet) − bet<br>"
-                + "EV(raise) = P(fold) × (pula + bet) + (1 − P(fold)) × (equity × (pula + 2 × raise) − raise)<br>"
-                + "EV(fold) = 0. Najlepsza decyzja ma najwyższe EV.</p>"
-                + "<h3 style='color:#F0C450'>4. Statystyki przeciwnika (HUD)</h3>"
-                + "<ul><li><b>VPIP</b> – jak często dobrowolnie wchodzi do puli (szerokość zakresu).</li>"
+        return "<h2 style='color:#F0C450'>Jak grać?</h2>"
+                + "<p>Przeciwnik stawia zakład. Masz chwilę, żeby wybrać <b>CALL</b>, <b>FOLD</b> albo "
+                + "<b>RAISE</b>. Gra powie Ci, czy to była dobra decyzja i dlaczego.</p>"
+                + "<h3 style='color:#F0C450'>Najważniejsza zasada</h3>"
+                + "<p><b>CALL opłaca się, gdy Twoje equity &gt; potrzebne equity.</b></p>"
+                + "<ul><li><b>Equity</b> – jak często Twoja ręka wygra z rękami przeciwnika.</li>"
+                + "<li><b>Potrzebne equity</b> (pot odds) = do sprawdzenia / (pula + do sprawdzenia).<br>"
+                + "Przykład: pula 150, sprawdzasz 50 → 50 / 200 = <b>25%</b>.</li></ul>"
+                + "<h3 style='color:#F0C450'>Patrz na przeciwnika</h3>"
+                + "<ul><li><b>VPIP</b> – jak często gra rękę. Niski = gra tylko mocne karty.</li>"
                 + "<li><b>PFR</b> – jak często podbija przed flopem.</li>"
-                + "<li><b>AF</b> – agresja postflop. Niski AF: bet = zwykle silna ręka. Wysoki AF: dużo blefów.</li>"
-                + "<li><b>3-BET</b>, <b>WTSD</b> – częstotliwość 3-betów i dochodzenia do showdownu.</li></ul>"
-                + "<p>Tight i pasywny przeciwnik ma w zakładzie silny zakres, więc Twoje equity spada. "
-                + "Agresywny ma w zakresie blefy, więc możesz sprawdzać szerzej. Ignorowanie statystyk to najczęstszy błąd!</p>"
-                + "<h3 style='color:#F0C450'>5. Punktacja i poziomy</h3>"
-                + "<ul><li>Decyzja optymalna: 100 pkt + do 50 pkt premii za szybkość.</li>"
-                + "<li>Dopuszczalna (EV dodatnie, ale nie najlepsze): 40 pkt.</li>"
-                + "<li>Błąd lub koniec czasu: 0 pkt (po upływie czasu ręka jest pasowana).</li>"
-                + "<li>Mnożnik poziomu: Łatwy ×1, Średni ×1.5, Trudny ×2.</li></ul>"
-                + "<p style='color:#969CA8'>Uproszczenie modelu: liczymy EV tylko dla bieżącej decyzji, bez "
-                + "zakładów na kolejnych ulicach. Na raise przeciwnik tylko pasuje lub sprawdza.</p>";
+                + "<li><b>AF</b> – agresja. Niski AF: gdy betuje, ma rękę. Wysoki AF: często blefuje.</li></ul>"
+                + "<p>Najedź myszką na panel przeciwnika, żeby zobaczyć podpowiedź.</p>"
+                + "<h3 style='color:#F0C450'>RAISE</h3>"
+                + "<p>Przebicie zarabia, gdy przeciwnik często pasuje albo gdy masz bardzo mocną rękę. "
+                + "Na calling station nie blefuj – on prawie nigdy nie pasuje.</p>"
+                + "<h3 style='color:#F0C450'>Punkty</h3>"
+                + "<p>Najlepsza decyzja: 100 pkt + premia za szybkość. Dobra, ale nie najlepsza: 40 pkt. "
+                + "Wyższy poziom = mniej podpowiedzi, mniej czasu i więcej punktów.</p>"
+                + "<p style='color:#969CA8'>Gra liczy EV tylko bieżącej decyzji (bez dalszych zakładów). "
+                + "Oceniamy decyzję, a nie to, czy akurat wygrałbyś rozdanie.</p>";
     }
 
     static String summaryHtml(SessionStats s, Difficulty d, ProgressStore p) {

@@ -64,6 +64,57 @@ public final class HintBuilder {
         return out;
     }
 
+    /** Jedno krótkie zdanie „dlaczego” – widoczne od razu po decyzji. */
+    public static String buildShort(Scenario sc, Decision d, Grade grade, RaiseOption raise, double evChosen) {
+        Analysis a = sc.getAnalysis();
+        String eq = pct0(a.getEquityVsRange());
+        String req = pct0(a.getRequiredEquity());
+        String best = a.getBestActionLabel();
+        double evCall = a.getEvCall();
+        RaiseOption bestRaise = a.getBestRaise();
+        if (d.isTimedOut()) {
+            return "Czas minął – ręka spasowana. Najlepiej było: " + best + ".";
+        }
+        if (d.getAction() == Action.FOLD) {
+            if (grade == Grade.OPTIMAL && evCall >= 0) {
+                return "Pas jest OK – żadna opcja nic tu nie zarabiała.";
+            }
+            if (grade == Grade.OPTIMAL) {
+                return "Dobry pas – miałeś " + eq + " equity, a potrzeba było " + req + ".";
+            }
+            if (evCall > 0 && (bestRaise == null || evCall >= bestRaise.getEv())) {
+                return "Za szybki pas – miałeś " + eq + " equity, a wystarczyło " + req + ". Trzeba było sprawdzić.";
+            }
+            return "Przeciwnik pasuje tu w " + pct0(bestRaise.getFoldProbability())
+                    + " przypadków – przebicie " + bestRaise.getLabel() + " zarabiało.";
+        }
+        if (d.getAction() == Action.CALL) {
+            if (grade == Grade.OPTIMAL && evCall >= 0) {
+                return "Dobre sprawdzenie – miałeś " + eq + " equity, a wystarczyło " + req + ".";
+            }
+            if (grade == Grade.OPTIMAL) {
+                return "Na granicy – " + eq + " equity przy potrzebnych " + req + ". Pas byłby minimalnie lepszy.";
+            }
+            if (evCall < 0) {
+                return "Za mało equity – miałeś " + eq + ", a potrzeba " + req + ". Lepiej: " + best + ".";
+            }
+            return "Sprawdzenie jest na plus, ale " + best + " zarabia więcej.";
+        }
+        if (grade == Grade.OPTIMAL) {
+            return "Świetnie – przeciwnik pasuje w " + pct0(raise.getFoldProbability())
+                    + ", a gdy sprawdzi, nadal masz " + pct0(raise.getEquityWhenCalled()) + " equity.";
+        }
+        if (evChosen < 0) {
+            return "To przebicie traci – przeciwnik pasuje tylko w " + pct0(raise.getFoldProbability())
+                    + ". Lepiej: " + best + ".";
+        }
+        return "Przebicie jest na plus, ale " + best + " daje więcej.";
+    }
+
+    static String pct0(double v) {
+        return Math.round(v * 100) + "%";
+    }
+
     private static String decisionRemark(Scenario sc, Decision d, Grade grade, RaiseOption raise,
                                          double evChosen, double eq, double req) {
         Analysis a = sc.getAnalysis();

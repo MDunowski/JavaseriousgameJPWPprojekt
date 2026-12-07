@@ -75,7 +75,8 @@ public final class EvAnalyzer {
         Opponent v = sc.getVillain();
         Range range = sc.getVillainRange();
         double mult = raiseTo / (double) sc.getBet();
-        double threshold = RangeModel.continueThreshold(v, sc.getStreet(), mult);
+        double defend = RangeModel.defendFraction(v, sc.getStreet(), mult);
+        double threshold = range.strengthForTopFraction(defend);
         double foldP = range.fractionBelow(threshold);
         Range callRange = range.withMinStrength(threshold);
         double eqCalled = EquityCalculator.equity(sc.getHeroCards(), sc.getBoard(), callRange,

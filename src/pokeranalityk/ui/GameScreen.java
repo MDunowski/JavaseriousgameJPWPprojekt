@@ -8,15 +8,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.io.File;
-import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
-import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
@@ -28,7 +25,6 @@ import javax.swing.JTextArea;
 import javax.swing.Timer;
 
 import pokeranalityk.io.ProgressStore;
-import pokeranalityk.io.StatsExporter;
 import pokeranalityk.logic.DecisionResult;
 import pokeranalityk.logic.GameSession;
 import pokeranalityk.logic.Grade;
@@ -57,7 +53,11 @@ public class GameScreen extends JPanel {
 
         @Override
         public void doLayout() {
-            overlay.setBounds(16, 34, getWidth() - 32, getHeight() - 196);
+            int maxH = getHeight() - 196;
+            int w = getWidth() - 32;
+            int h = overlay.isExpanded() ? maxH : Math.min(maxH, overlay.compactHeight(w));
+            overlay.setBounds(16, 34 + (maxH - h) / 3, w, h);
+            overlay.validate();
         }
     };
     private final FeedbackOverlay overlay = new FeedbackOverlay();
@@ -100,9 +100,11 @@ public class GameScreen extends JPanel {
 
     private JPanel buildLeft() {
         JPanel p = column();
-        p.add(new SectionPanel("AKCJE", actions, 196));
+        p.add(new SectionPanel("AKCJE", actions, 150));
         p.add(Box.createVerticalStrut(8));
-        p.add(new SectionPanel("INFORMACJE", info, 172));
+        p.add(new SectionPanel("INFORMACJE", info, 140));
+        info.setToolTipText("<html><b>Potrzebne equity</b> (pot odds) = do sprawdzenia / (pula + do sprawdzenia).<br>"
+                + "Jeśli Twoje equity jest wyższe – CALL się opłaca.</html>");
         p.add(Box.createVerticalStrut(8));
 
         notes.setLineWrap(true);
@@ -122,7 +124,7 @@ public class GameScreen extends JPanel {
         JPanel p = column();
         p.add(new SectionPanel("CZAS", timerDisplay, 104));
         p.add(Box.createVerticalStrut(8));
-        p.add(new SectionPanel("STATYSTYKI PRZECIWNIKA", villainStats, 168));
+        p.add(new SectionPanel("PRZECIWNIK", villainStats, 130));
         p.add(Box.createVerticalStrut(8));
         p.add(new SectionPanel("HISTORIA", history, 0));
         return p;
@@ -275,8 +277,8 @@ public class GameScreen extends JPanel {
         timerDisplay.update(session.getDifficulty().getTimeLimitSeconds() - d.getSecondsUsed(),
                 session.getDifficulty().getTimeLimitSeconds(), false);
         refreshPanels();
-        overlay.show(r);
         table.doLayout();
+        overlay.show(r);
         overlay.getNextButton().requestFocusInWindow();
     }
 
@@ -333,32 +335,32 @@ public class GameScreen extends JPanel {
                     streets[i].ordinal() <= street.ordinal() ? Theme.TEXT : Theme.TEXT_DIM, current);
         }
         List<String> log = scenario.getActionLog();
-        for (int i = Math.max(0, log.size() - 4); i < log.size(); i++) {
+        for (int i = Math.max(0, log.size() - 2); i < log.size(); i++) {
             actions.add("› " + shorten(log.get(i)), null, Theme.TEXT_DIM, false);
         }
 
         info.clear();
+        boolean reveal = !waitingForDecision;
         info.add("Rozdanie:", "#" + scenario.getHandNumber());
-        info.add("Ulica:", street.getLabel());
         info.add("Pula:", String.valueOf(scenario.getPotWithBet()), Theme.GOLD, false);
         info.add("Do sprawdzenia:", String.valueOf(scenario.getBet()));
-        info.add("Twoje żetony:", String.valueOf(scenario.getHeroStack()));
-        info.add("Graczy:", scenario.getActivePlayers() + " / 6");
-        boolean reveal = !waitingForDecision;
-        info.add("Pot odds:", d.isShowPotOdds() || reveal ? pct(scenario.getRequiredEquity()) : "?",
+        info.add("Potrzebne equity:", d.isShowPotOdds() || reveal ? pct0(scenario.getRequiredEquity()) : "?",
                 Theme.GOLD, false);
+        info.add("Twoje żetony:", String.valueOf(scenario.getHeroStack()));
         info.add("Seria:", String.valueOf(session.getStats().getStreak()));
 
         Opponent v = scenario.getVillain();
         villainStats.clear();
         villainStats.add(v.getName(), null, Theme.ACCENT, false);
-        villainStats.add("VPIP:", v.getVpip() + "%");
-        villainStats.add("PFR:", v.getPfr() + "%");
-        villainStats.add("3-BET:", v.getThreeBet() + "%");
-        villainStats.add("AF:", String.valueOf(v.getAf()));
-        villainStats.add("WTSD:", v.getWtsd() + "%");
         String type = d == Difficulty.EASY || reveal ? shortType(v) : "?";
         villainStats.add("Typ:", type, Theme.GOLD, false);
+        villainStats.add("VPIP:", v.getVpip() + "%");
+        villainStats.add("PFR:", v.getPfr() + "%");
+        villainStats.add("AF:", String.valueOf(v.getAf()));
+        villainStats.setToolTipText(d == Difficulty.EASY || reveal
+                ? "<html><b>" + v.getType().getLabel() + "</b><br>" + v.getType().getDescription() + "<br><br>"
+                + STATS_TOOLTIP_BODY + "</html>"
+                : "<html>" + STATS_TOOLTIP_BODY + "</html>");
     }
 
     private static String shortType(Opponent v) {
@@ -369,6 +371,15 @@ public class GameScreen extends JPanel {
 
     private static String shorten(String s) {
         return s.length() > 24 ? s.substring(0, 23) + "…" : s;
+    }
+
+    private static final String STATS_TOOLTIP_BODY =
+            "<b>VPIP</b> – jak często gra rękę (im więcej, tym słabszy zakres)<br>"
+            + "<b>PFR</b> – jak często podbija przed flopem<br>"
+            + "<b>AF</b> – agresja: niski = bet to zwykle silna ręka, wysoki = dużo blefów";
+
+    static String pct0(double v) {
+        return Math.round(v * 100) + "%";
     }
 
     static String pct(double v) {
@@ -394,13 +405,6 @@ public class GameScreen extends JPanel {
             level.add(item);
         }
         popup.add(level);
-        popup.add(item("Pobierz statystyki (zapis do pliku)", new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                pauseClock();
-                exportStats();
-                resumeClock();
-            }
-        }));
         final javax.swing.JCheckBoxMenuItem soundItem = new javax.swing.JCheckBoxMenuItem("Dźwięk",
                 frame.getSound().isEnabled());
         soundItem.addActionListener(new ActionListener() {
@@ -456,24 +460,6 @@ public class GameScreen extends JPanel {
         startSession(d);
     }
 
-    private void exportStats() {
-        JFileChooser chooser = new JFileChooser();
-        chooser.setDialogTitle("Zapisz statystyki");
-        chooser.setSelectedFile(new File(StatsExporter.defaultFileName()));
-        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
-            return;
-        }
-        File f = chooser.getSelectedFile();
-        try {
-            StatsExporter.export(f, session.getStats(), session.getDifficulty(), progress);
-            JOptionPane.showMessageDialog(this, "Zapisano statystyki do pliku:\n" + f.getAbsolutePath(),
-                    "Statystyki", JOptionPane.INFORMATION_MESSAGE);
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Nie udało się zapisać pliku:\n" + ex.getMessage(), "Błąd",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
     /** Kończy sesję: zatrzymuje stoper, zapisuje postępy i pokazuje podsumowanie. */
     public void endSession() {
         clock.stop();
@@ -484,21 +470,14 @@ public class GameScreen extends JPanel {
             return;
         }
         progress.recordSessionEnd(session.getStats());
-        while (true) {
-            String html = HelpTexts.summaryHtml(session.getStats(), session.getDifficulty(), progress);
-            int choice = InfoDialog.show(this, "Podsumowanie sesji", html,
-                    new String[] {"Zapisz do pliku", "Menu główne", "Nowa sesja"}, 560, 520);
-            if (choice == 0) {
-                exportStats();
-                continue;
-            }
-            if (choice == 2) {
-                startSession(session.getDifficulty());
-            } else {
-                session = null;
-                frame.showMenu();
-            }
-            return;
+        String html = HelpTexts.summaryHtml(session.getStats(), session.getDifficulty(), progress);
+        int choice = InfoDialog.show(this, "Podsumowanie sesji", html,
+                new String[] {"Menu główne", "Nowa sesja"}, 520, 500);
+        if (choice == 1) {
+            startSession(session.getDifficulty());
+        } else {
+            session = null;
+            frame.showMenu();
         }
     }
 
