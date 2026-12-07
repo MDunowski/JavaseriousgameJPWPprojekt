@@ -85,7 +85,7 @@ public class MenuScreen extends JPanel {
         musicButton.setBounds(1024 - 160 - 16, 16, 160, 32);
         musicButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                frame.getMusic().setEnabled(!frame.getMusic().isEnabled());
+                frame.getSound().setEnabled(!frame.getSound().isEnabled());
                 refreshMusicButton();
             }
         });
@@ -94,8 +94,8 @@ public class MenuScreen extends JPanel {
     }
 
     private void refreshMusicButton() {
-        boolean on = frame.getMusic().isEnabled();
-        musicButton.setText(on ? "\u266B  MUZYKA: WŁ" : "\u266B  MUZYKA: WYŁ");
+        boolean on = frame.getSound().isEnabled();
+        musicButton.setText(on ? "\u266B  DŹWIĘK: WŁ" : "\u266B  DŹWIĘK: WYŁ");
         musicButton.setSelected(on);
     }
 

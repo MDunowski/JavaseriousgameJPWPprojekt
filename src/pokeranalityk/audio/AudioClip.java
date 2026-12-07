@@ -11,23 +11,25 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.FloatControl;
 
 /**
- * Muzyka w tle menu głównego (plik WAV odtwarzany w pętli).
- *
- * Plik jest szukany w kolejności:
- * 1) muzyka/menu.wav w katalogu roboczym (np. w folderze projektu),
- * 2) muzyka/menu.wav obok pliku JAR,
- * 3) zasób /muzyka/menu.wav w classpath.
- * Brak pliku nie jest błędem – gra działa wtedy po cichu.
+ * Pojedynczy plik WAV wczytany do pamięci: muzyka odtwarzana w pętli albo
+ * krótki efekt dźwiękowy. Plik jest szukany w folderze "muzyka" w katalogu
+ * roboczym, obok pliku JAR lub w classpath. Brak pliku albo karty dźwiękowej
+ * nie jest błędem – dźwięk po prostu nie gra.
  */
-public class MusicPlayer {
+public class AudioClip {
 
-    public static final String FILE_NAME = "muzyka/menu.wav";
-    private static final float DEFAULT_GAIN_DB = -12f;
+    public static final String FOLDER = "muzyka";
 
+    private final String fileName;
+    private final float gainDb;
     private Clip clip;
-    private boolean enabled = true;
-    private boolean wantPlaying;
     private boolean loading;
+    private boolean wantLoop;
+
+    public AudioClip(String fileName, float gainDb) {
+        this.fileName = fileName;
+        this.gainDb = gainDb;
+    }
 
     /** Wczytuje plik w osobnym wątku, żeby nie blokować interfejsu. */
     public void loadAsync() {
@@ -35,50 +37,41 @@ public class MusicPlayer {
         Thread t = new Thread(new Runnable() {
             public void run() {
                 Clip c = load();
-                synchronized (MusicPlayer.this) {
+                synchronized (AudioClip.this) {
                     clip = c;
                     loading = false;
-                    if (clip != null && wantPlaying && enabled) {
-                        startLoop();
+                    if (clip != null && wantLoop) {
+                        clip.loop(Clip.LOOP_CONTINUOUSLY);
                     }
                 }
             }
-        }, "music-loader");
+        }, "audio-" + fileName);
         t.setDaemon(true);
         t.start();
     }
 
-    public synchronized void play() {
-        wantPlaying = true;
-        if (clip != null && enabled && !clip.isRunning()) {
-            startLoop();
+    /** Odtwarzanie w pętli (muzyka w tle). */
+    public synchronized void loop() {
+        wantLoop = true;
+        if (clip != null && !clip.isRunning()) {
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+        }
+    }
+
+    /** Jednorazowe odtworzenie od początku (efekt dźwiękowy). */
+    public synchronized void playOnce() {
+        if (clip != null) {
+            clip.stop();
+            clip.setFramePosition(0);
+            clip.start();
         }
     }
 
     public synchronized void stop() {
-        wantPlaying = false;
+        wantLoop = false;
         if (clip != null && clip.isRunning()) {
             clip.stop();
         }
-    }
-
-    public synchronized boolean isEnabled() {
-        return enabled;
-    }
-
-    /** Włącza/wyłącza muzykę (przycisk w menu). */
-    public synchronized void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-        if (!enabled && clip != null && clip.isRunning()) {
-            clip.stop();
-        } else if (enabled && wantPlaying) {
-            play();
-        }
-    }
-
-    /** Czy plik z muzyką został znaleziony (lub jeszcze się wczytuje). */
-    public synchronized boolean isAvailable() {
-        return clip != null || loading;
     }
 
     public synchronized void close() {
@@ -89,15 +82,11 @@ public class MusicPlayer {
         }
     }
 
-    private void startLoop() {
-        clip.loop(Clip.LOOP_CONTINUOUSLY);
-    }
-
-    private static Clip load() {
+    private Clip load() {
         try {
             AudioInputStream in = openStream();
             if (in == null) {
-                System.err.println("Brak pliku muzyki (" + FILE_NAME + ") – menu bez muzyki.");
+                System.err.println("Brak pliku " + FOLDER + "/" + fileName + " – ten dźwięk nie będzie grał.");
                 return null;
             }
             // Clip obsługuje pewnie tylko 16-bitowe PCM, więc w razie potrzeby konwertujemy
@@ -112,25 +101,26 @@ public class MusicPlayer {
             in.close();
             if (c.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
                 FloatControl gain = (FloatControl) c.getControl(FloatControl.Type.MASTER_GAIN);
-                gain.setValue(Math.max(gain.getMinimum(), DEFAULT_GAIN_DB));
+                gain.setValue(Math.max(gain.getMinimum(), Math.min(gain.getMaximum(), gainDb)));
             }
             return c;
         } catch (Exception e) {
-            System.err.println("Nie udało się wczytać muzyki: " + e);
+            System.err.println("Nie udało się wczytać " + fileName + ": " + e);
             return null;
         }
     }
 
-    private static AudioInputStream openStream() throws Exception {
-        File f = new File(FILE_NAME);
+    private AudioInputStream openStream() throws Exception {
+        String path = FOLDER + "/" + fileName;
+        File f = new File(path);
         if (!f.isFile()) {
             File jarDir = jarDirectory();
-            f = jarDir == null ? null : new File(jarDir, FILE_NAME);
+            f = jarDir == null ? null : new File(jarDir, path);
         }
         if (f != null && f.isFile()) {
             return AudioSystem.getAudioInputStream(f);
         }
-        InputStream res = MusicPlayer.class.getResourceAsStream("/" + FILE_NAME);
+        InputStream res = AudioClip.class.getResourceAsStream("/" + path);
         if (res != null) {
             return AudioSystem.getAudioInputStream(new BufferedInputStream(res));
         }
@@ -139,7 +129,7 @@ public class MusicPlayer {
 
     private static File jarDirectory() {
         try {
-            File loc = new File(MusicPlayer.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            File loc = new File(AudioClip.class.getProtectionDomain().getCodeSource().getLocation().toURI());
             return loc.isFile() ? loc.getParentFile() : loc;
         } catch (Exception e) {
             return null;

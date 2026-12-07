@@ -31,6 +31,7 @@ import pokeranalityk.io.ProgressStore;
 import pokeranalityk.io.StatsExporter;
 import pokeranalityk.logic.DecisionResult;
 import pokeranalityk.logic.GameSession;
+import pokeranalityk.logic.Grade;
 import pokeranalityk.logic.Scenario;
 import pokeranalityk.model.Action;
 import pokeranalityk.model.Decision;
@@ -262,6 +263,11 @@ public class GameScreen extends JPanel {
         bottom.setDecisionEnabled(false);
         DecisionResult r = session.evaluate(d);
         progress.recordDecision(r);
+        if (r.getGrade() == Grade.OPTIMAL || r.getGrade() == Grade.ACCEPTABLE) {
+            frame.getSound().playRight();
+        } else {
+            frame.getSound().playWrong();
+        }
         history.add(r);
         bottom.setScoreText(String.valueOf(session.getStats().getScore()));
         table.setRevealVillain(true);
@@ -395,6 +401,14 @@ public class GameScreen extends JPanel {
                 resumeClock();
             }
         }));
+        final javax.swing.JCheckBoxMenuItem soundItem = new javax.swing.JCheckBoxMenuItem("Dźwięk",
+                frame.getSound().isEnabled());
+        soundItem.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame.getSound().setEnabled(soundItem.isSelected());
+            }
+        });
+        popup.add(soundItem);
         popup.add(item("Jak grać?", new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 pauseClock();

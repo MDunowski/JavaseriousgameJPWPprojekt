@@ -9,7 +9,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
-import pokeranalityk.audio.MusicPlayer;
+import pokeranalityk.audio.SoundManager;
 import pokeranalityk.io.ProgressStore;
 import pokeranalityk.model.Difficulty;
 
@@ -23,7 +23,7 @@ public class MainFrame extends JFrame {
     private final CardLayout cards = new CardLayout();
     private final JPanel root = new JPanel(cards);
     private final ProgressStore progress = new ProgressStore();
-    private final MusicPlayer music = new MusicPlayer();
+    private final SoundManager sound = new SoundManager();
     private Difficulty difficulty = Difficulty.EASY;
     private final MenuScreen menuScreen;
     private final GameScreen gameScreen;
@@ -48,12 +48,11 @@ public class MainFrame extends JFrame {
         pack();
         setLocationRelativeTo(null);
 
-        music.loadAsync();
-        music.play();
+        sound.playMenuMusic();
     }
 
-    public MusicPlayer getMusic() {
-        return music;
+    public SoundManager getSound() {
+        return sound;
     }
 
     public Difficulty getDifficulty() {
@@ -66,7 +65,7 @@ public class MainFrame extends JFrame {
     }
 
     public void startGame() {
-        music.stop();
+        sound.playGameMusic();
         cards.show(root, "game");
         gameScreen.startSession(difficulty);
     }
@@ -74,7 +73,7 @@ public class MainFrame extends JFrame {
     public void showMenu() {
         menuScreen.refreshDifficulty();
         cards.show(root, "menu");
-        music.play();
+        sound.playMenuMusic();
     }
 
     public void showProgress() {
@@ -91,7 +90,7 @@ public class MainFrame extends JFrame {
 
     public void exitApplication() {
         gameScreen.saveOnExit();
-        music.close();
+        sound.close();
         dispose();
         System.exit(0);
     }

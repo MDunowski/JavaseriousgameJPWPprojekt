@@ -1,6 +1,10 @@
-Wrzuć tutaj plik z muzyką do menu głównego pod nazwą:
+Wrzuć tutaj pliki dźwiękowe gry (format WAV) pod dokładnie takimi nazwami:
 
-    menu.wav
+    menu.wav     - muzyka w menu głównym (w pętli)
+    ingame.wav   - muzyka w tle podczas rozgrywki (w pętli)
+    right.wav    - efekt po dobrej decyzji (optymalnej lub dopuszczalnej)
+    wrong.wav    - efekt po błędzie lub przekroczeniu czasu
 
-Format: WAV (PCM). Plik jest ignorowany przez git (nie trafia do repozytorium).
-Gdy pliku nie ma, gra działa normalnie, tylko bez muzyki.
+Pliki *.wav są ignorowane przez git (nie trafiają do repozytorium).
+Brak któregoś pliku nie przeszkadza - ten dźwięk po prostu nie gra.
+Dźwięk można wyłączyć przyciskiem w menu głównym albo w MENU podczas gry.
