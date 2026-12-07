@@ -6,6 +6,7 @@ out/
 .idea/*
 !.idea/modules.xml
 !.idea/encodings.xml
+!.idea/misc.xml
 !.idea/runConfigurations/
 .settings/
 .classpath
