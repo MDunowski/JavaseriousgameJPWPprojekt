@@ -1,0 +1,12 @@
+bin/
+build/
+dist/
+*.class
+out/
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+progress.dat
+statystyki_*.txt
