@@ -23,6 +23,7 @@ public class MenuScreen extends JPanel {
 
     private final MainFrame frame;
     private final PokerButton levelButton;
+    private final PokerButton musicButton;
 
     public MenuScreen(MainFrame mainFrame) {
         this.frame = mainFrame;
@@ -80,12 +81,28 @@ public class MenuScreen extends JPanel {
             }
         });
         add(exit);
+        musicButton = new PokerButton("", Theme.PANEL_LIGHT, 12);
+        musicButton.setBounds(1024 - 160 - 16, 16, 160, 32);
+        musicButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                frame.getMusic().setEnabled(!frame.getMusic().isEnabled());
+                refreshMusicButton();
+            }
+        });
+        add(musicButton);
         refreshDifficulty();
+    }
+
+    private void refreshMusicButton() {
+        boolean on = frame.getMusic().isEnabled();
+        musicButton.setText(on ? "\u266B  MUZYKA: WŁ" : "\u266B  MUZYKA: WYŁ");
+        musicButton.setSelected(on);
     }
 
     public void refreshDifficulty() {
         Difficulty d = frame.getDifficulty();
-        levelButton.setText("POZIOM: " + d.getLabel().toUpperCase() + "  ▸");
+        levelButton.setText("POZIOM: " + d.getLabel().toUpperCase() + "  \u25B8");
+        refreshMusicButton();
         repaint();
     }
 

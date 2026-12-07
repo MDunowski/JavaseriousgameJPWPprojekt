@@ -12,3 +12,6 @@ out/
 .project
 progress.dat
 statystyki_*.txt
+
+# muzyka (utwory chronione prawem autorskim nie trafiają do repozytorium)
+muzyka/*.wav

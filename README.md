@@ -63,6 +63,8 @@ src/pokeranalityk/
 * Java SE 6 lub nowsza (kod napisany w składni i API Javy 6, bez lambd, `<>`, try-with-resources).
 * Okno o stałym obszarze 1024 × 768, obsługa myszą.
 * Postępy zapisywane są w `~/.pokerowy-analityk/postep.properties`.
+* Muzyka w menu: wrzuć plik WAV jako `muzyka/menu.wav` (folder projektu albo obok JAR-a).
+  Plik jest ignorowany przez git. Bez niego gra działa normalnie, tylko bez muzyki.
 
 ### Ant (zalecane)
 
